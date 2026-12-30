@@ -224,4 +224,18 @@ function rendre(){
  +s.concurrents.map(c=>'<div class="ligne"><span>'+c.nom+'</span><span class="force">'+'●'.repeat(c.force)+'○'.repeat(4-c.force)+'</span></div>').join('')+'</section>';
  if(s.personnes.length){
   html+='<section class="bloc"><h2>👥 Ton équipe spécialisée</h2>'
-  +s.personnes.map(p=>'<div class="ligne"><span>'+p.nom+'</span><span class="info">'+p.role+'
+  +s.personnes.map(p=>'<div class="ligne"><span>'+p.nom+'</span><span class="info">'+p.role+' · '+p.trait+'</span></div>').join('')+'</section>';
+ }
+ if(s.dilemme){
+  html+='<p class="question">🤔 Dilemme : '+s.dilemme.titre+'</p><p>'+s.dilemme.texte+'</p><div class="choix">'
+  +s.dilemme.options.map((o,k)=>'<button class="carte" onclick="resoudre('+k+')"><strong>'+o.t+'</strong><span>'+o.d+'</span></button>').join('')+'</div>';
+ }else{
+  html+='<p class="question">Que décides-tu ce trimestre ?</p><div class="choix">'
+  +s.choix.map((d,i)=>'<button class="carte" onclick="choisir('+i+')"><strong>'+d.t+'</strong><span>'+d.d+'</span></button>').join('')+'</div>';
+ }
+ app.innerHTML=html+footer();
+}
+rendre();
+</script>
+</body>
+</html>
