@@ -340,4 +340,229 @@ function batiment(t){
   ctx.fillStyle="#ffffff88";ctx.beginPath();ctx.arc(x+46,gy-66+Math.sin(t/300)*3,8,0,7);ctx.fill();
   ctx.fillStyle="#16a34a";ctx.beginPath();ctx.moveTo(x+w-80,gy-48);ctx.lineTo(x+w-40,gy-76);ctx.lineTo(x+w-2,gy-48);ctx.fill();
   ctx.fillStyle="#92400e";ctx.fillRect(x+w-45,gy-48,5,42);ctx.fillRect(x+w-74,gy-20,60,6);
-  ctx.font="18px Arial";ctx.fillText("🍺",x+w-60,gy-22);ctx.fillTex
+  ctx.font="18px Arial";ctx.fillText("🍺",x+w-60,gy-22);ctx.fillText("🍺",x+w-60,gy-22);ctx.fillText("🍽️",x+w-32,gy-22);
+ }else if(id=="salon"){
+  ctx.fillStyle="#bae6fd";ctx.fillRect(x+16,gy-62,44,42);ctx.fillRect(x+72,gy-62,44,42);
+  ctx.strokeStyle="#d4a017";ctx.lineWidth=3;ctx.strokeRect(x+16,gy-62,44,42);ctx.strokeRect(x+72,gy-62,44,42);
+  ctx.font="28px Arial";ctx.fillText("💺",x+38,gy-2);ctx.fillText("💺",x+94,gy-2);
+  ctx.fillText("✂️",x+w-38,gy-40);
+  for(let i=0;i<5;i++){ctx.fillStyle=i%2?"#fff":"#dc2626";ctx.fillRect(x+w-22,gy-62+i*11,12,11)}
+ }else if(id=="atelier"){
+  ctx.fillStyle="#92400e";ctx.fillRect(x+14,gy-26,98,10);ctx.fillRect(x+20,gy-16,8,16);ctx.fillRect(x+98,gy-16,8,16);
+  ctx.font="24px Arial";ctx.fillText("🔧",x+36,gy-32);ctx.fillText("🔨",x+66,gy-32);ctx.fillText("⚙️",x+94,gy-32);
+  ctx.fillText("🪚",x+w-42,gy-44);ctx.fillText("🧰",x+w-40,gy-6);
+ }else if(id=="ecole"){
+  ctx.fillStyle="#14532d";ctx.fillRect(x+16,gy-66,74,42);
+  ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.fillText("A B C",x+53,gy-46);ctx.fillText("1 2 3",x+53,gy-30);
+  ctx.font="20px Arial";ctx.fillText("🎒",x+32,gy-2);ctx.fillText("📚",x+64,gy-2);
+  ctx.strokeStyle="#333";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+w-26,gy);ctx.lineTo(x+w-26,gy-84);ctx.stroke();
+  ctx.fillStyle="#16a34a";ctx.fillRect(x+w-26,gy-84,34,8);
+  ctx.fillStyle="#facc15";ctx.fillRect(x+w-26,gy-76,34,8);
+  ctx.fillStyle="#dc2626";ctx.fillRect(x+w-26,gy-68,34,8);
+ }else if(id=="energie"){
+  ctx.font="30px Arial";ctx.fillText("☀️",x+36,gy-40);
+  ctx.fillStyle="#1d4ed8";ctx.fillRect(x+58,gy-56,52,36);
+  ctx.strokeStyle="#93c5fd";ctx.lineWidth=2;
+  for(let k=1;k<4;k++){ctx.beginPath();ctx.moveTo(x+58+k*13,gy-56);ctx.lineTo(x+58+k*13,gy-20);ctx.stroke()}
+  ctx.font="26px Arial";ctx.fillText("🔋",x+w-40,gy-28);ctx.fillText("💡",x+w-72,gy-28);
+  ctx.fillStyle="#16a34a";ctx.font="bold 14px Arial";ctx.fillText("SOLAIRE",x+84,gy-4);
+ }else if(id=="assurance"){
+  ctx.fillStyle="#2563eb";
+  ctx.beginPath();ctx.moveTo(x+52,gy-68);ctx.lineTo(x+82,gy-56);ctx.lineTo(x+82,gy-30);
+  ctx.quadraticCurveTo(x+82,gy-8,x+52,gy+2);ctx.quadraticCurveTo(x+22,gy-8,x+22,gy-30);
+  ctx.lineTo(x+22,gy-56);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=6;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x+38,gy-34);ctx.lineTo(x+49,gy-22);ctx.lineTo(x+68,gy-46);ctx.stroke();
+  ctx.font="26px Arial";ctx.fillText("☂️",x+w-42,gy-36);ctx.fillText("👨‍👩‍👧",x+w-78,gy-10);
+  ctx.fillStyle="#1e3a8a";ctx.font="bold 14px Arial";ctx.fillText("PROTÉGÉ",x+52,gy+14-14);
+ }else if(id=="banque"){
+  ctx.fillStyle="#e7e5e4";
+  for(let i=0;i<4;i++)ctx.fillRect(x+18+i*((w-52)/3),gy-64,16,64);
+  ctx.fillStyle="#d6d3d1";
+  for(let i=0;i<4;i++){ctx.fillRect(x+14+i*((w-52)/3),gy-70,24,8);ctx.fillRect(x+14+i*((w-52)/3),gy-8,24,8)}
+  ctx.fillStyle="#374151";ctx.beginPath();ctx.arc(260,gy-30,19,0,7);ctx.fill();
+  ctx.strokeStyle="#facc15";ctx.lineWidth=4;ctx.beginPath();ctx.arc(260,gy-30,13,0,7);ctx.stroke();
+  ctx.fillStyle="#facc15";ctx.font="bold 16px Arial";ctx.fillText("F",260,gy-24);
+ }else if(id=="telecom"){
+  ctx.font="32px Arial";ctx.fillText("📱",x+40,gy-24);ctx.fillText("📲",x+82,gy-24);
+  ctx.fillStyle="#0891b2";ctx.beginPath();ctx.roundRect(x+w-84,gy-58,34,50,5);ctx.fill();
+  ctx.fillStyle="#fff";ctx.font="bold 11px Arial";ctx.fillText("SIM",x+w-67,gy-38);ctx.fillText("4G",x+w-67,gy-22);
+  ctx.strokeStyle="#0891b2";ctx.lineWidth=3;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.arc(x+40,gy-58,i*9,-2.2,-0.9);ctx.stroke()}
+ }
+ /* porte */
+ if(id!="banque"){
+  ctx.fillStyle="#bae6fd";ctx.fillRect(247,bas-42,26,42);
+  ctx.strokeStyle="#0a7a43";ctx.lineWidth=3;ctx.strokeRect(247,bas-42,26,42);
+ }
+}
+function sceneAction(t){
+ if(!action||Date.now()>action.fin)return;
+ let id=action.id;
+ ctx.font="bold 18px Arial";ctx.textAlign="center";
+ if(id=="pub"){
+  for(let i=0;i<5;i++)persoFixe(90+i*85,232,i,t+i*200,"drapeau");
+  ctx.fillStyle="#7a1f1f";ctx.fillText("📣 PUBLICITÉ !",260,42);
+ }else if(id=="promo"){
+  ctx.fillStyle="#dc2626";ctx.beginPath();ctx.roundRect(150,34,220,32,8);ctx.fill();
+  ctx.fillStyle="#fff";ctx.fillText("🎁 PROMOTION -50% !",260,56);
+  for(let i=0;i<4;i++)persoFixe(130+i*88,234,i+2,t+i*200,"haut");
+ }else if(id=="formation"){
+  ctx.fillStyle="#14532d";ctx.fillRect(200,84,120,52);
+  ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.fillText("FORMATION",260,106);ctx.fillText("✓ Qualité ✓ Accueil",260,124);
+  persoFixe(176,184,0,t,"drapeau");
+  for(let i=0;i<Math.min(5,S?S.equipe+2:3);i++)persoFixe(228+i*34,196,i+1,t+i*300);
+ }else if(id=="recruter"){
+  persoFixe(220,228,0,t,"haut");persoFixe(298,228,3,t);
+  ctx.font="26px Arial";ctx.fillText("🤝",260,180);
+  ctx.fillStyle="#14532d";ctx.font="bold 17px Arial";ctx.fillText("Bienvenue dans l’équipe !",260,42);
+ }else if(id=="prix"){
+  ctx.font="28px Arial";ctx.fillText("🏷️⬆️",212,110);ctx.fillText("🏷️⬆️",308,110);
+  for(let i=0;i<3;i++){persoFixe(160+i*100,234,i,t+i*200);ctx.font="22px Arial";ctx.fillText("😠",160+i*100,168)}
+ }else if(id=="qualite"){
+  ctx.font="26px Arial";
+  for(let i=0;i<6;i++)ctx.fillText("⭐",150+i*44,86+Math.sin(t/250+i)*6);
+  persoFixe(198,232,5,t,"haut");persoFixe(322,232,7,t,"haut");
+ }else if(id=="credit"){
+  ctx.font="44px Arial";ctx.fillText("💰",260,142);
+  persoFixe(198,232,0,t,"haut");persoFixe(322,232,3,t,"haut");
+  ctx.fillStyle="#14532d";ctx.font="bold 17px Arial";ctx.fillText("Crédit accordé : 150 000 F",260,42);
+ }else if(id=="renovation"){
+  ctx.strokeStyle="#92400e";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(154,236);ctx.lineTo(176,118);ctx.moveTo(200,236);ctx.lineTo(186,118);ctx.stroke();
+  persoFixe(180,172,2,t,"haut");
+  ctx.font="28px Arial";ctx.fillText("🎨",216,118);ctx.fillText("🪣",344,232);
+  persoFixe(360,232,1,t,"haut");
+ }
+}
+function boucle(t){
+ ctx.fillStyle="#87ceeb";ctx.fillRect(0,0,520,176);
+ ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(474,34,20,0,7);ctx.fill();
+ ctx.fillStyle="#fff";[[66,32],[368,26]].forEach(n=>{ctx.beginPath();ctx.arc(n[0],n[1],13,0,7);ctx.arc(n[0]+15,n[1]+3,10,0,7);ctx.fill()});
+ ctx.fillStyle="#fca5a5";ctx.fillRect(4,78,66,98);
+ ctx.fillStyle="#93c5fd";ctx.fillRect(450,72,66,104);
+ ctx.fillStyle="#fff";
+ for(let i=0;i<2;i++)for(let j=0;j<3;j++){ctx.fillRect(14+i*28,88+j*28,15,16);ctx.fillRect(460+i*28,82+j*28,15,16)}
+ [94,426].forEach(x=>{
+  ctx.fillStyle="#7c4a21";ctx.fillRect(x-4,138,8,38);
+  ctx.fillStyle="#15803d";ctx.beginPath();ctx.arc(x,120,24,0,7);ctx.arc(x-18,134,16,0,7);ctx.arc(x+18,134,16,0,7);ctx.fill();
+ });
+ batiment(t);
+ ctx.fillStyle="#d6d3d1";ctx.fillRect(0,176,520,66);
+ ctx.strokeStyle="#a8a29e";ctx.lineWidth=1;
+ for(let x=0;x<520;x+=44){ctx.beginPath();ctx.moveTo(x,176);ctx.lineTo(x,242);ctx.stroke()}
+ ctx.fillStyle="#3f3f46";ctx.fillRect(0,242,520,98);
+ ctx.fillStyle="#facc15";
+ for(let x=((t/18)%58)-58;x<520;x+=58)ctx.fillRect(x,286,36,5);
+ vehicules.forEach(v=>{v.x+=v.v;if(v.v>0&&v.x>610)v.x=-90;if(v.v<0&&v.x<-90)v.x=610;vehicule(v,t)});
+ gens.sort((a,b)=>a.y-b.y);
+ gens.forEach(p=>{
+  let dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);
+  if(d<4){if(Math.random()<0.008)nouveauBut(p)}
+  else{p.x+=dx/d*0.9;p.y+=dy/d*0.9;p.sens=dx<0?-1:1}
+  pers(p.x,p.y,p,t+p.ph*100);
+ });
+ sceneAction(t);
+ if(pieces>0){ctx.font="25px Arial";for(let i=0;i<6;i++)ctx.fillText("🪙",190+i*28,196-((t/12+i*18)%80));pieces--}
+ requestAnimationFrame(boucle);
+}
+majGens();requestAnimationFrame(boucle);
+/* ===== JEU : ACCUEIL, NOM, SECTEURS ===== */
+function accueil(){
+ S=null;action=null;majGens();
+ document.getElementById("sousTitre").textContent="Construis ton entreprise, trimestre après trimestre";
+ document.getElementById("app").innerHTML=
+ '<div class="card"><h2 style="font-size:28px;text-align:center;color:#0a7a43">🏢 Créer votre entreprise</h2>'
+ +'<p style="font-size:17px;text-align:center">Bienvenue, futur Fondateur ! Écris ton nom et ton prénom pour entrer dans le jeu.</p>'
+ +'<label>Nom</label><input id="nom" placeholder="Ex : TRAORE" autocomplete="family-name">'
+ +'<label>Prénom</label><input id="prenom" placeholder="Ex : Aboudoulaye" autocomplete="given-name">'
+ +'<p id="erreur" style="color:#dc2626;font-weight:bold"></p>'
+ +'<button class="gold" onclick="entrer()">🚀 Créer mon entreprise</button></div>';
+}
+function entrer(){
+ let nom=document.getElementById("nom").value.trim();
+ let prenom=document.getElementById("prenom").value.trim();
+ if(!nom||!prenom){
+  document.getElementById("erreur").textContent="⚠️ Écris ton nom ET ton prénom pour continuer.";
+  sonSuite([330,262],.2);return;
+ }
+ joueur={nom:nom.toUpperCase(),prenom:prenom};
+ audio();demarrerMusique();sonSuite([523,659,784,1047],.14);
+ try{let u=new SpeechSynthesisUtterance("Bienvenue "+prenom+" ! Crée ton entreprise.");u.lang="fr-FR";speechSynthesis.speak(u)}catch(e){}
+ choisirSecteur();
+}
+function choisirSecteur(){
+ S=null;majGens();
+ document.getElementById("sousTitre").textContent="👤 Fondateur : "+joueur.prenom+" "+joueur.nom;
+ let h='<div class="card"><h2 style="font-size:26px">Bonjour '+joueur.prenom+' ! 👋</h2><p style="font-size:17px">Choisis le secteur de ton entreprise. Regarde l’immeuble changer selon ton choix.</p>';
+ for(let id in secteurs){let x=secteurs[id];h+='<button class="secteur" onclick="demarrer(\''+id+'\')">'+x.icon+' '+x.nom+'</button>'}
+ h+='</div>';document.getElementById("app").innerHTML=h;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function demarrer(id){
+ let x=secteurs[id];
+ S={secteur:id,trimestre:1,argent:250000,clients:x.clients,rep:50,moral:60,equipe:1,prix:100,dette:0,
+ msg:"Bienvenue "+joueur.prenom+", Fondateur de ta "+x.nom+" ! Fais ton premier choix."};
+ sonSuite([523,659,784],.14);jouer();
+}
+function stats(){
+ return '<div class="niveau">'+niveau().t+'</div><div class="grid">'
+ +'<div class="stat">💰 Trésorerie<b>'+fmt(S.argent)+'</b></div>'
+ +'<div class="stat">👥 Clients<b>'+S.clients+'</b></div>'
+ +'<div class="stat">🧑🏿‍💼 Équipe<b>'+S.equipe+'</b></div>'
+ +'<div class="stat">🏦 Dette<b>'+fmt(S.dette)+'</b></div></div>'
+ +'<p style="font-size:17px">⭐ Réputation : '+S.rep+'/100</p><div class="bar"><div class="fill" style="width:'+S.rep+'%"></div></div>'
+ +'<p style="font-size:17px">❤️ Moral de l’équipe : '+S.moral+'/100</p><div class="bar"><div class="fill" style="width:'+S.moral+'%"></div></div>';
+}
+function jouer(){
+ clamp();majGens();
+ if(S.argent<0){fin(false);return}
+ if(S.trimestre>12){fin(true);return}
+ let choix=[...decisions].sort(()=>Math.random()-0.5).slice(0,3);
+ S.choix=choix;
+ let h='<div class="msg">💬 '+S.msg+'</div><div class="card"><h2 style="font-size:25px">📅 Trimestre '+S.trimestre+' / 12</h2>'+stats()
+ +'<h3 style="font-size:24px;text-align:center">🤔 Que décides-tu, '+joueur.prenom+' ?</h3>';
+ choix.forEach((c,i)=>{h+='<button class="choice c'+i+'" onclick="choisir('+i+')">'+c.t+'<br><small>'+c.d+'</small></button>'});
+ h+='</div>';document.getElementById("app").innerHTML=h;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function conseil(benefice){
+ if(S.argent<70000)return "💡 Conseil : ta trésorerie est faible. Évite les grosses dépenses, choisis ce qui rapporte vite.";
+ if(S.clients<35)return "💡 Conseil : il te manque des clients. Publicité ou promotion pour remplir devant ton entreprise.";
+ if(S.rep<45)return "💡 Conseil : ta réputation baisse. Améliore la qualité ou forme ton équipe.";
+ if(S.moral<45)return "💡 Conseil : ton équipe est fatiguée. Forme-la ou recrute.";
+ if(S.dette>80000)return "💡 Conseil : ta dette est lourde. Ne reprends pas de crédit.";
+ if(benefice>0)return "💡 Conseil : tu avances bien, "+joueur.prenom+". Continue vers le niveau supérieur.";
+ return "💡 Conseil : trimestre difficile. Corrige ce qui a baissé, un problème à la fois.";
+}
+function choisir(i){
+ let choix=S.choix[i];
+ action={id:choix.id,fin:Date.now()+6500};
+ let avant=S.clients;
+ let resultat=choix.f();
+ let sec=secteurs[S.secteur];
+ let ventes=Math.round(S.clients*sec.vente*(S.prix/100)*(0.7+S.rep/100));
+ let charges=45000+(S.equipe*30000)+Math.round(S.dette*0.08);
+ let benefice=ventes-charges;
+ S.argent+=benefice;
+ if(S.dette>0){let remb=Math.min(S.dette,15000);S.dette-=remb;S.argent-=remb}
+ if(Math.random()<0.35){let perte=rnd(10000,45000);S.argent-=perte;resultat+=" ⚠️ Imprévu : -"+fmt(perte)+"."}
+ S.clients+=Math.round((S.rep-50)/10)+rnd(-3,5);
+ S.moral+=rnd(-4,3);
+ S.trimestre++;clamp();majGens();
+ let gagne=benefice>=0;
+ if(gagne){pieces=100;sonGagne()}else{sonPerd()}
+ let fleche=S.clients>avant?"📈 Clients en hausse":(S.clients<avant?"📉 Clients en baisse":"➡️ Clients stables");
+ document.getElementById("app").innerHTML='<div class="card"><h2 style="font-size:26px">'+(gagne?"🎉 Hourra "+joueur.prenom+" ! Trimestre rentable !":"😟 Tu as perdu ce trimestre, "+joueur.prenom)+'</h2><p style="font-size:17px">'+resultat+'</p><p style="font-size:17px">'+fleche+' : '+avant+' → <b>'+S.clients+'</b></p><p style="font-size:17px">🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p style="font-size:17px">📉 Charges : <b>'+fmt(charges)+'</b></p><p style="font-size:19px">💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<div class="conseil">'+conseil(benefice)+'</div><button class="gold" onclick="jouer()">Étape suivante ▶️</button></div>';
+ S.msg="Regarde la scène en haut, puis fais ton prochain choix.";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function fin(gagne){
+ majGens();
+ if(gagne){pieces=160;sonGagne()}else{sonPerd()}
+ document.getElementById("app").innerHTML='<div class="card"><h2 style="font-size:27px">'+(gagne?"🏆 Hourra, grand Fondateur "+joueur.prenom+" "+joueur.nom+" !":"💥 Entreprise en faillite, "+joueur.prenom)+'</h2><p style="font-size:17px">'+(gagne?"Tu as terminé les 12 trimestres. Ton entreprise tient debout, regarde son niveau !":"Ta trésorerie est tombée sous zéro. Recommence et protège ton argent.")+'</p>'+stats()+'<div class="conseil">'+conseil(gagne?1:-1)+'</div><button class="gold" onclick="choisirSecteur()">🔄 Rejouer avec un autre secteur</button><button onclick="accueil()">👤 Changer de joueur</button></div>';
+}
+accueil();
+</script>
+</body>
+</html>
