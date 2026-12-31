@@ -3,24 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GSIA Fondateur V4</title>
+<title>GSIA Fondateur V5</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#062e1f;color:#fff}
 .wrap{max-width:520px;margin:auto;padding:14px}
 h1{text-align:center;color:#ffd700;margin:8px 0;font-size:30px}
 .sub{text-align:center;color:#c8f7dc;margin-bottom:12px}
-canvas{width:100%;height:280px;display:block;border-radius:18px;border:3px solid #ffd700;background:#87ceeb;margin-bottom:12px}
+canvas{width:100%;height:300px;display:block;border-radius:18px;border:3px solid #ffd700;background:#87ceeb;margin-bottom:12px}
 .card{background:#fff;color:#123;border-radius:16px;padding:16px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#e9fff2;border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:20px;color:#08703c}
 .bar{height:14px;background:#ddd;border-radius:99px;overflow:hidden;margin:5px 0 12px}
-.fill{height:100%;background:linear-gradient(90deg,#16a34a,#ffd700)}
+.fill{height:100%;background:linear-gradient(90deg,#16a34a,#ffd700);transition:width 1s}
 button{width:100%;border:0;border-radius:13px;padding:15px;margin:7px 0;background:#0a7a43;color:#fff;font-size:17px;font-weight:bold}
 .gold{background:#d4a017;color:#231a00}
 .choice{background:#fff7d6;color:#333;border:2px solid #ffd700;text-align:left}
 .msg{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;margin-bottom:12px}
+.conseil{background:#e0f2fe;color:#075985;border-radius:12px;padding:12px;margin-top:10px}
+.niveau{text-align:center;background:#ffd700;color:#231a00;font-weight:bold;border-radius:99px;padding:7px;margin-bottom:12px}
 footer{text-align:center;color:#ffd700;padding:10px;font-weight:bold}
 small{color:#555}
 </style>
@@ -29,12 +31,12 @@ small{color:#555}
 <div class="wrap">
 <h1>🏆 GSIA FONDATEUR</h1>
 <div class="sub">Construis ton entreprise, trimestre après trimestre</div>
-<canvas id="cv" width="500" height="280"></canvas>
+<canvas id="cv" width="500" height="300"></canvas>
 <div id="app"></div>
 <footer>GSIASTUDIO · Génie Savant d’IA</footer>
 </div>
 <script>
-let S=null;
+let S=null,action=null,pieces=0;
 const secteurs={
  boutique:{nom:"Boutique",icon:"🏪",clients:35,vente:900},
  maquis:{nom:"Maquis",icon:"🍗",clients:45,vente:700},
@@ -43,156 +45,251 @@ const secteurs={
  ecole:{nom:"École privée",icon:"🏫",clients:60,vente:500}
 };
 const decisions=[
- {t:"📣 Faire de la publicité",d:"Coût 40 000 F. Tu peux gagner beaucoup de clients.",f:()=>{S.argent-=40000;S.clients+=rnd(8,22);S.rep+=4;return "La publicité a attiré du monde !"}},
- {t:"⭐ Améliorer la qualité",d:"Coût 35 000 F. Ta réputation monte.",f:()=>{S.argent-=35000;S.rep+=10;S.clients+=rnd(3,10);return "Les clients parlent bien de toi."}},
- {t:"👥 Recruter un employé",d:"Salaire plus élevé, mais service plus rapide.",f:()=>{S.equipe++;S.moral+=5;S.clients+=6;return "Une nouvelle recrue rejoint l’équipe."}},
- {t:"💰 Augmenter les prix",d:"Plus de bénéfice, mais certains clients partent.",f:()=>{S.prix+=15;S.clients-=rnd(2,8);S.rep-=4;return "Les prix montent, certains clients râlent."}},
- {t:"🎁 Faire une promotion",d:"Coût 20 000 F. La foule peut arriver.",f:()=>{S.argent-=20000;S.clients+=rnd(10,28);S.rep+=3;return "Promotion réussie, regarde le quartier se remplir !"}},
- {t:"🎓 Former ton équipe",d:"Coût 25 000 F. Moral et qualité en hausse.",f:()=>{S.argent-=25000;S.moral+=12;S.rep+=6;return "Ton équipe travaille mieux."}},
- {t:"🏦 Demander un crédit",d:"Tu reçois 150 000 F, à rembourser chaque trimestre.",f:()=>{S.argent+=150000;S.dette+=150000;return "La banque t’a fait confiance."}},
- {t:"🧹 Rénover le local",d:"Coût 60 000 F. Image plus professionnelle.",f:()=>{S.argent-=60000;S.rep+=12;S.clients+=rnd(5,15);return "Ton local brille, les clients reviennent."}}
+ {id:"pub",t:"📣 Faire de la publicité",d:"Coût 40 000 F. Tu peux gagner beaucoup de clients.",f:()=>{S.argent-=40000;S.clients+=rnd(8,22);S.rep+=4;return "Tes animateurs ont distribué les drapeaux partout !"}},
+ {id:"qualite",t:"⭐ Améliorer la qualité",d:"Coût 35 000 F. Ta réputation monte.",f:()=>{S.argent-=35000;S.rep+=10;S.clients+=rnd(3,10);return "Les clients parlent bien de toi."}},
+ {id:"recruter",t:"👥 Recruter un employé",d:"Salaire plus élevé, mais service plus rapide.",f:()=>{S.equipe++;S.moral+=5;S.clients+=6;return "Une nouvelle recrue rejoint l’équipe."}},
+ {id:"prix",t:"💰 Augmenter les prix",d:"Plus de bénéfice, mais certains clients partent.",f:()=>{S.prix+=15;S.clients-=rnd(2,8);S.rep-=4;return "Les prix montent, certains clients râlent."}},
+ {id:"promo",t:"🎁 Faire une promotion",d:"Coût 20 000 F. La foule peut arriver.",f:()=>{S.argent-=20000;S.clients+=rnd(10,28);S.rep+=3;return "Promotion réussie, regarde la foule arriver !"}},
+ {id:"formation",t:"🎓 Former ton équipe",d:"Coût 25 000 F. Moral et qualité en hausse.",f:()=>{S.argent-=25000;S.moral+=12;S.rep+=6;return "Le patron a formé son équipe, elle travaille mieux."}},
+ {id:"credit",t:"🏦 Demander un crédit",d:"Tu reçois 150 000 F, à rembourser chaque trimestre.",f:()=>{S.argent+=150000;S.dette+=150000;return "La banque t’a fait confiance."}},
+ {id:"renovation",t:"🧹 Rénover le local",d:"Coût 60 000 F. Image plus professionnelle.",f:()=>{S.argent-=60000;S.rep+=12;S.clients+=rnd(5,15);return "Les peintres ont fini, ton local brille !"}}
 ];
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function fmt(n){return n.toLocaleString("fr-FR")+" F"}
 function clamp(){S.rep=Math.max(0,Math.min(100,S.rep));S.moral=Math.max(0,Math.min(100,S.moral));S.clients=Math.max(0,S.clients)}
-
-/* ===== ESPACE REEL 2D : quartier, gens, voitures, motos ===== */
+function niveau(){
+ if(!S)return{t:"🏠 Ton futur local",n:1};
+ let score=S.argent/1000+S.clients+S.rep;
+ if(S.argent<60000)return{t:"⚠️ Entreprise en danger",n:0};
+ if(score>520)return{t:"👑 Niveau 3 : Grande entreprise prospère",n:3};
+ if(score>340)return{t:"📈 Niveau 2 : Entreprise en croissance",n:2};
+ return{t:"🌱 Niveau 1 : Petite entreprise qui démarre",n:1};
+}
+/* ===== SONS ===== */
+let AC=null;
+function son(notes,duree){
+ try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  notes.forEach((f,i)=>{
+   let o=AC.createOscillator(),g=AC.createGain();
+   o.frequency.value=f;o.type="sine";
+   g.gain.setValueAtTime(.25,AC.currentTime+i*duree);
+   g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+i*duree+duree);
+   o.connect(g);g.connect(AC.destination);
+   o.start(AC.currentTime+i*duree);o.stop(AC.currentTime+i*duree+duree);
+  });
+ }catch(e){}
+}
+function sonGagne(){
+ son([523,659,784,1047,784,1047],.16);
+ try{let u=new SpeechSynthesisUtterance("Hourra ! Tu as gagné !");u.lang="fr-FR";u.rate=1.1;speechSynthesis.speak(u)}catch(e){}
+}
+function sonPerd(){
+ son([392,330,262,196],.28);
+ try{let u=new SpeechSynthesisUtterance("Attention, tu as perdu ce trimestre.");u.lang="fr-FR";speechSynthesis.speak(u)}catch(e){}
+}
+/* ===== ESPACE 2D ===== */
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
-const habits=["#e11d48","#2563eb","#f59e0b","#16a34a","#9333ea","#0891b2","#ea580c","#db2777","#65a30d","#0f766e"];
-let gens=[],vehicules=[],pieces=0;
+const habits=["#e11d48","#2563eb","#f59e0b","#16a34a","#9333ea","#0891b2","#ea580c","#db2777"];
+let gens=[],vehicules=[
+ {type:"voiture",x:-80,y:240,v:2.2,c:"#dc2626"},
+ {type:"moto",x:180,y:266,v:3.1,c:"#2563eb"},
+ {type:"voiture",x:560,y:266,v:-2.6,c:"#f59e0b"},
+ {type:"moto",x:380,y:240,v:-3.4,c:"#16a34a"}
+];
 function nouveauBut(p){
- if(Math.random()<0.55){p.tx=170+Math.random()*160;p.ty=150+Math.random()*38} /* devant l'entreprise */
- else{p.tx=20+Math.random()*460;p.ty=138+Math.random()*55} /* trottoir */
+ if(Math.random()<0.6){p.tx=165+Math.random()*170;p.ty=168+Math.random()*34}
+ else{p.tx=20+Math.random()*460;p.ty=156+Math.random()*48}
 }
 function majGens(){
  let cible=S?Math.max(2,Math.min(24,Math.round(S.clients/5))):8;
  while(gens.length<cible){
-  let cote=Math.random()<0.5?-20:520;
-  let p={x:cote,y:145+Math.random()*45,c:habits[gens.length%habits.length],ph:Math.random()*6,tx:250,ty:165};
+  let p={x:Math.random()<.5?-20:520,y:160+Math.random()*42,c:habits[gens.length%8],ph:Math.random()*6,tx:250,ty:180};
   nouveauBut(p);gens.push(p);
  }
  if(gens.length>cible)gens.length=cible;
 }
-function initVehicules(){
- vehicules=[
-  {type:"voiture",x:-80,y:222,v:2.2,c:"#dc2626"},
-  {type:"moto",x:180,y:246,v:3.1,c:"#2563eb"},
-  {type:"voiture",x:560,y:246,v:-2.6,c:"#f59e0b"},
-  {type:"moto",x:380,y:222,v:-3.4,c:"#16a34a"},
-  {type:"voiture",x:300,y:222,v:1.8,c:"#e5e7eb"}
- ];
-}
-initVehicules();
-function dessinePers(p,t){
- let pas=Math.sin(t/130+p.ph)*5;
+function pers(x,y,c,t,bras){
+ let pas=Math.sin(t/130+x)*5;
  ctx.strokeStyle="#1f2937";ctx.lineWidth=4;ctx.lineCap="round";
- ctx.beginPath();ctx.moveTo(p.x,p.y-16);ctx.lineTo(p.x-5+pas,p.y);ctx.stroke();
- ctx.beginPath();ctx.moveTo(p.x,p.y-16);ctx.lineTo(p.x+5-pas,p.y);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x,y-16);ctx.lineTo(x-5+pas,y);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x,y-16);ctx.lineTo(x+5-pas,y);ctx.stroke();
  ctx.strokeStyle="#6b4226";ctx.lineWidth=3.5;
- ctx.beginPath();ctx.moveTo(p.x,p.y-30);ctx.lineTo(p.x-8-pas,p.y-18);ctx.stroke();
- ctx.beginPath();ctx.moveTo(p.x,p.y-30);ctx.lineTo(p.x+8+pas,p.y-18);ctx.stroke();
- ctx.fillStyle=p.c;ctx.beginPath();ctx.roundRect(p.x-7,p.y-34,14,20,5);ctx.fill();
- ctx.fillStyle="#6b4226";ctx.beginPath();ctx.arc(p.x,p.y-42,7,0,7);ctx.fill();
- ctx.fillStyle="#111";ctx.beginPath();ctx.arc(p.x,p.y-45,7,Math.PI,0);ctx.fill();
+ if(bras=="haut"){
+  ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x-10,y-46);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x+10,y-46);ctx.stroke();
+ }else if(bras=="drapeau"){
+  ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x-8-pas,y-18);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x+12,y-48);ctx.stroke();
+  ctx.strokeStyle="#333";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x+12,y-48);ctx.lineTo(x+12,y-66);ctx.stroke();
+  ctx.fillStyle="#16a34a";ctx.beginPath();ctx.moveTo(x+12,y-66);ctx.lineTo(x+30,y-61);ctx.lineTo(x+12,y-56);ctx.fill();
+  ctx.fillStyle="#facc15";ctx.fillRect(x+12,y-63,18,3);
+ }else{
+  ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x-8-pas,y-18);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x+8+pas,y-18);ctx.stroke();
+ }
+ ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x-7,y-34,14,20,5);ctx.fill();
+ ctx.fillStyle="#6b4226";ctx.beginPath();ctx.arc(x,y-42,7,0,7);ctx.fill();
+ ctx.fillStyle="#111";ctx.beginPath();ctx.arc(x,y-45,7,Math.PI,0);ctx.fill();
 }
 function roue(x,y,r,t){
  ctx.fillStyle="#111";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
  ctx.strokeStyle="#ccc";ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(x-r*Math.cos(t/90),y-r*Math.sin(t/90));ctx.lineTo(x+r*Math.cos(t/90),y+r*Math.sin(t/90));ctx.stroke();
 }
-function dessineVehicule(v,t){
+function vehicule(v,t){
  ctx.save();ctx.translate(v.x,v.y);if(v.v<0)ctx.scale(-1,1);
  if(v.type=="voiture"){
   ctx.fillStyle=v.c;ctx.beginPath();ctx.roundRect(-34,-20,68,18,6);ctx.fill();
   ctx.beginPath();ctx.roundRect(-20,-34,38,16,6);ctx.fill();
   ctx.fillStyle="#bae6fd";ctx.fillRect(-16,-31,14,11);ctx.fillRect(2,-31,13,11);
-  ctx.fillStyle="#fde047";ctx.fillRect(30,-15,5,6);
   roue(-20,-2,8,t);roue(20,-2,8,t);
  }else{
   ctx.strokeStyle=v.c;ctx.lineWidth=5;ctx.lineCap="round";
   ctx.beginPath();ctx.moveTo(-18,-8);ctx.lineTo(-2,-20);ctx.lineTo(16,-10);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(16,-10);ctx.lineTo(22,-24);ctx.stroke();
   roue(-20,-6,9,t);roue(22,-6,9,t);
-  ctx.strokeStyle="#1f2937";ctx.lineWidth=4;
-  ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(8,-12);ctx.stroke();
   ctx.fillStyle="#f59e0b";ctx.beginPath();ctx.roundRect(-8,-42,13,20,5);ctx.fill();
   ctx.fillStyle="#dc2626";ctx.beginPath();ctx.arc(0,-48,7,0,7);ctx.fill();
  }
  ctx.restore();
 }
-function boucle(t){
- /* ciel, soleil, nuages */
- ctx.fillStyle="#87ceeb";ctx.fillRect(0,0,500,130);
- ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(452,34,20,0,7);ctx.fill();
- ctx.fillStyle="#ffffff";
- [[70,32],[210,22],[350,40]].forEach(n=>{ctx.beginPath();ctx.arc(n[0],n[1],14,0,7);ctx.arc(n[0]+16,n[1]+3,11,0,7);ctx.fill()});
- /* bâtiments voisins */
- ctx.fillStyle="#fca5a5";ctx.fillRect(8,58,74,76);
- ctx.fillStyle="#93c5fd";ctx.fillRect(418,52,74,82);
- ctx.fillStyle="#fff";
- for(let i=0;i<3;i++)for(let j=0;j<3;j++){ctx.fillRect(18+i*22,68+j*22,13,14);ctx.fillRect(428+i*22,62+j*22,13,14)}
- /* ton entreprise au centre */
- let sec=S?secteurs[S.secteur]:{nom:"Ton entreprise",icon:"🏪"};
- ctx.fillStyle="#fff7ed";ctx.fillRect(165,62,170,72);
- ctx.fillStyle="#0a7a43";ctx.fillRect(155,50,190,16);
- ctx.fillStyle="#7a1f1f";ctx.beginPath();ctx.roundRect(175,24,150,26,8);ctx.fill();
+function batiment(t){
+ let sec=S?secteurs[S.secteur]:{nom:"Ton entreprise"};
+ let id=S?S.secteur:"boutique",niv=niveau().n;
+ let x=niv>=2?140:165,w=niv>=2?220:170,haut=niv>=3?34:52;
+ ctx.fillStyle=niv==0?"#d4d4d8":"#fff7ed";ctx.fillRect(x,haut+26,w,150-haut);
+ ctx.fillStyle=niv>=3?"#d4a017":"#0a7a43";ctx.fillRect(x-10,haut+14,w+20,16);
+ if(niv>=3){ctx.fillStyle="#fde047";for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(x+14+i*(w-28)/7,haut+22,4,0,7);ctx.fill()}}
+ ctx.fillStyle="#7a1f1f";ctx.beginPath();ctx.roundRect(250-82,haut-16,164,28,8);ctx.fill();
  ctx.fillStyle="#ffd700";ctx.font="bold 15px Arial";ctx.textAlign="center";
- ctx.fillText(sec.nom,250,42);
- ctx.font="34px Arial";ctx.fillText(sec.icon,205,108);
- ctx.fillStyle="#bae6fd";ctx.fillRect(232,78,42,56);ctx.fillRect(285,78,38,34);
- ctx.strokeStyle="#0a7a43";ctx.lineWidth=3;ctx.strokeRect(232,78,42,56);
- /* arbres */
- [105,382].forEach(x=>{
-  ctx.fillStyle="#7c4a21";ctx.fillRect(x-4,102,8,32);
-  ctx.fillStyle="#15803d";ctx.beginPath();ctx.arc(x,88,24,0,7);ctx.arc(x-18,102,16,0,7);ctx.arc(x+18,102,16,0,7);ctx.fill();
+ ctx.fillText(sec.nom.toUpperCase(),250,haut+3);
+ if(niv==0){
+  ctx.strokeStyle="#71717a";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x+20,90);ctx.lineTo(x+34,112);ctx.lineTo(x+24,134);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x+w-24,84);ctx.lineTo(x+w-36,108);ctx.stroke();
+ }
+ ctx.font="20px Arial";
+ if(id=="boutique"){
+  for(let r=0;r<3;r++){ctx.fillStyle="#92400e";ctx.fillRect(x+14,96+r*20,86,5);
+   for(let i=0;i<6;i++){ctx.fillStyle=habits[(i+r)%8];ctx.fillRect(x+17+i*14,82+r*20,10,14)}}
+  ctx.fillStyle="#dc2626";for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(x+18+i*16,150,8,0,Math.PI);ctx.fill()}
+  ctx.fillText("🧺",x+w-34,128);ctx.fillText("⚖️",x+w-62,128);
+ }else if(id=="maquis"){
+  ctx.fillStyle="#374151";ctx.fillRect(x+16,122,64,24);
+  ctx.font="24px Arial";ctx.fillText("🍗",x+34,120);ctx.fillText("🔥",x+62,122);
+  ctx.fillStyle="#ffffff88";ctx.beginPath();ctx.arc(x+44,92+Math.sin(t/300)*3,8,0,7);ctx.arc(x+58,78+Math.sin(t/300+2)*3,10,0,7);ctx.fill();
+  ctx.fillStyle="#16a34a";ctx.beginPath();ctx.moveTo(x+w-78,92);ctx.lineTo(x+w-38,66);ctx.lineTo(x+w-2,92);ctx.fill();
+  ctx.fillStyle="#92400e";ctx.fillRect(x+w-44,92,5,42);ctx.fillRect(x+w-72,122,58,6);
+  ctx.font="18px Arial";ctx.fillText("🍺",x+w-58,120);ctx.fillText("🍽️",x+w-30,120);
+ }else if(id=="salon"){
+  ctx.fillStyle="#bae6fd";ctx.fillRect(x+16,82,44,44);ctx.fillRect(x+72,82,44,44);
+  ctx.strokeStyle="#d4a017";ctx.lineWidth=3;ctx.strokeRect(x+16,82,44,44);ctx.strokeRect(x+72,82,44,44);
+  ctx.font="28px Arial";ctx.fillText("💺",x+36,148);ctx.fillText("💺",x+92,148);
+  ctx.fillText("✂️",x+w-36,104);
+  for(let i=0;i<5;i++){ctx.fillStyle=i%2?"#fff":"#dc2626";ctx.fillRect(x+w-22,84+i*11,12,11);ctx.fillStyle="#2563eb";ctx.fillRect(x+w-22,89+i*11,12,5)}
+ }else if(id=="atelier"){
+  ctx.fillStyle="#92400e";ctx.fillRect(x+14,122,96,10);ctx.fillRect(x+20,132,8,18);ctx.fillRect(x+96,132,8,18);
+  ctx.font="24px Arial";ctx.fillText("🔧",x+34,116);ctx.fillText("🔨",x+64,116);ctx.fillText("⚙️",x+92,116);
+  ctx.fillText("🪚",x+w-40,104);ctx.fillText("🧰",x+w-38,142);
+  ctx.fillStyle="#facc15";ctx.fillRect(x+16,80,52,8);
+ }else if(id=="ecole"){
+  ctx.fillStyle="#14532d";ctx.fillRect(x+16,80,72,40);
+  ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.fillText("A B C",x+52,98);ctx.fillText("1 2 3",x+52,114);
+  ctx.font="20px Arial";ctx.fillText("🎒",x+30,148);ctx.fillText("📚",x+62,148);ctx.fillText("✏️",x+92,148);
+  ctx.strokeStyle="#333";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+w-24,150);ctx.lineTo(x+w-24,66);ctx.stroke();
+  ctx.fillStyle="#16a34a";ctx.fillRect(x+w-24,66,34,8);
+  ctx.fillStyle="#facc15";ctx.fillRect(x+w-24,74,34,8);
+  ctx.fillStyle="#dc2626";ctx.fillRect(x+w-24,82,34,8);
+ }
+ ctx.fillStyle="#bae6fd";ctx.fillRect(238,112,26,38);
+ ctx.strokeStyle="#0a7a43";ctx.lineWidth=3;ctx.strokeRect(238,112,26,38);
+}
+function sceneAction(t){
+ if(!action||Date.now()>action.fin)return;
+ let id=action.id;
+ ctx.font="bold 17px Arial";ctx.textAlign="center";
+ if(id=="pub"){
+  for(let i=0;i<5;i++)pers(90+i*80,196,habits[i],t+i*200,"drapeau");
+  ctx.fillStyle="#7a1f1f";ctx.fillText("📣 PUBLICITÉ !",250,44);
+ }else if(id=="promo"){
+  ctx.fillStyle="#dc2626";ctx.beginPath();ctx.roundRect(140,36,220,30,8);ctx.fill();
+  ctx.fillStyle="#fff";ctx.fillText("🎁 PROMOTION -50% !",250,57);
+  for(let i=0;i<4;i++)pers(120+i*85,198,habits[i+2],t+i*200,"haut");
+ }else if(id=="formation"){
+  ctx.fillStyle="#14532d";ctx.fillRect(190,66,120,52);
+  ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.fillText("FORMATION",250,88);ctx.fillText("✓ Qualité ✓ Accueil",250,106);
+  pers(168,152,"#111827",t,"drapeau");
+  for(let i=0;i<Math.min(5,S?S.equipe+2:3);i++)pers(215+i*34,164,habits[i],t+i*300);
+ }else if(id=="recruter"){
+  pers(215,192,"#111827",t,"haut");pers(282,192,"#16a34a",t);
+  ctx.font="26px Arial";ctx.fillText("🤝",250,150);
+  ctx.fillStyle="#14532d";ctx.font="bold 16px Arial";ctx.fillText("Bienvenue dans l’équipe !",250,44);
+ }else if(id=="prix"){
+  ctx.font="30px Arial";ctx.fillText("🏷️⬆️",205,92);ctx.fillText("🏷️⬆️",295,92);
+  for(let i=0;i<3;i++){pers(150+i*95,198,habits[i],t+i*200);ctx.font="22px Arial";ctx.fillText("😠",150+i*95,140)}
+ }else if(id=="qualite"){
+  ctx.font="26px Arial";
+  for(let i=0;i<6;i++)ctx.fillText("⭐",140+i*44,74+Math.sin(t/250+i)*6);
+  pers(190,196,"#0891b2",t,"haut");pers(310,196,"#db2777",t,"haut");
+ }else if(id=="credit"){
+  ctx.font="44px Arial";ctx.fillText("💰",250,120);
+  pers(190,196,"#111827",t,"haut");pers(310,196,"#16a34a",t,"haut");
+  ctx.fillStyle="#14532d";ctx.font="bold 16px Arial";ctx.fillText("Crédit accordé : 150 000 F",250,44);
+ }else if(id=="renovation"){
+  ctx.strokeStyle="#92400e";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(150,200);ctx.lineTo(168,104);ctx.moveTo(190,200);ctx.lineTo(176,104);ctx.stroke();
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(154+i*4,178-i*22);ctx.lineTo(186-i*3,178-i*22);ctx.stroke()}
+  pers(170,142,"#f59e0b",t,"haut");
+  ctx.font="28px Arial";ctx.fillText("🎨",205,104);ctx.fillText("🪣",330,196);
+  pers(345,196,"#2563eb",t,"haut");
+ }
+}
+function boucle(t){
+ ctx.fillStyle="#87ceeb";ctx.fillRect(0,0,500,150);
+ ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(452,32,19,0,7);ctx.fill();
+ ctx.fillStyle="#fff";[[66,30],[356,24]].forEach(n=>{ctx.beginPath();ctx.arc(n[0],n[1],13,0,7);ctx.arc(n[0]+15,n[1]+3,10,0,7);ctx.fill()});
+ ctx.fillStyle="#fca5a5";ctx.fillRect(4,66,66,84);
+ ctx.fillStyle="#93c5fd";ctx.fillRect(430,60,66,90);
+ ctx.fillStyle="#fff";
+ for(let i=0;i<2;i++)for(let j=0;j<3;j++){ctx.fillRect(14+i*28,76+j*24,15,15);ctx.fillRect(440+i*28,70+j*24,15,15)}
+ [92,408].forEach(x=>{
+  ctx.fillStyle="#7c4a21";ctx.fillRect(x-4,116,8,34);
+  ctx.fillStyle="#15803d";ctx.beginPath();ctx.arc(x,100,23,0,7);ctx.arc(x-17,114,15,0,7);ctx.arc(x+17,114,15,0,7);ctx.fill();
  });
- /* trottoir */
- ctx.fillStyle="#d6d3d1";ctx.fillRect(0,134,500,66);
+ batiment(t);
+ ctx.fillStyle="#d6d3d1";ctx.fillRect(0,150,500,62);
  ctx.strokeStyle="#a8a29e";ctx.lineWidth=1;
- for(let x=0;x<500;x+=42){ctx.beginPath();ctx.moveTo(x,134);ctx.lineTo(x,200);ctx.stroke()}
- /* route */
- ctx.fillStyle="#3f3f46";ctx.fillRect(0,200,500,80);
+ for(let x=0;x<500;x+=42){ctx.beginPath();ctx.moveTo(x,150);ctx.lineTo(x,212);ctx.stroke()}
+ ctx.fillStyle="#3f3f46";ctx.fillRect(0,212,500,88);
  ctx.fillStyle="#facc15";
- for(let x=((t/18)%56)-56;x<500;x+=56)ctx.fillRect(x,236,34,5);
- /* véhicules */
- vehicules.forEach(v=>{
-  v.x+=v.v;
-  if(v.v>0&&v.x>580)v.x=-80;
-  if(v.v<0&&v.x<-80)v.x=580;
-  dessineVehicule(v,t);
- });
- /* gens qui circulent */
+ for(let x=((t/18)%56)-56;x<500;x+=56)ctx.fillRect(x,250,34,5);
+ vehicules.forEach(v=>{v.x+=v.v;if(v.v>0&&v.x>580)v.x=-80;if(v.v<0&&v.x<-80)v.x=580;vehicule(v,t)});
  gens.sort((a,b)=>a.y-b.y);
  gens.forEach(p=>{
   let dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);
-  if(d<4){if(Math.random()<0.008)nouveauBut(p)}
-  else{p.x+=dx/d*0.9;p.y+=dy/d*0.9}
-  dessinePers(p,t);
+  if(d<4){if(Math.random()<0.008)nouveauBut(p)}else{p.x+=dx/d*0.9;p.y+=dy/d*0.9}
+  pers(p.x,p.y,p.c,t+p.ph*100);
  });
- /* pièces quand ça gagne */
- if(pieces>0){
-  ctx.font="24px Arial";
-  for(let i=0;i<6;i++)ctx.fillText("🪙",180+i*28,150-((t/12+i*18)%70));
-  pieces--;
- }
+ sceneAction(t);
+ if(pieces>0){ctx.font="24px Arial";for(let i=0;i<6;i++)ctx.fillText("🪙",180+i*28,168-((t/12+i*18)%76));pieces--}
  requestAnimationFrame(boucle);
 }
 majGens();requestAnimationFrame(boucle);
-
 /* ===== JEU ===== */
 function accueil(){
- S=null;majGens();
- let h='<div class="card"><h2>Choisis ton secteur</h2><p>Regarde le quartier : les gens circulent sur le trottoir, les voitures et les motos passent sur la route. Plus tes clients montent, plus le monde se remplit devant ton entreprise.</p>';
+ S=null;action=null;majGens();
+ let h='<div class="card"><h2>Choisis ton secteur</h2><p>Chaque secteur a son vrai bâtiment. Joue, regarde les gens, les véhicules, et fais grandir ton entreprise du niveau 1 au niveau 3.</p>';
  for(let id in secteurs){let x=secteurs[id];h+='<button onclick="demarrer(\''+id+'\')">'+x.icon+' '+x.nom+'</button>'}
  h+='</div>';document.getElementById("app").innerHTML=h;
 }
 function demarrer(id){
  let x=secteurs[id];
  S={secteur:id,trimestre:1,argent:250000,clients:x.clients,rep:50,moral:60,equipe:1,prix:100,dette:0,msg:"Bienvenue, Fondateur ! Fais ton premier choix."};
- jouer();
+ son([523,659,784],.14);jouer();
 }
 function stats(){
- return '<div class="grid">'
+ return '<div class="niveau">'+niveau().t+'</div><div class="grid">'
  +'<div class="stat">💰 Trésorerie<b>'+fmt(S.argent)+'</b></div>'
  +'<div class="stat">👥 Clients<b>'+S.clients+'</b></div>'
  +'<div class="stat">🧑🏿‍💼 Équipe<b>'+S.equipe+'</b></div>'
@@ -209,9 +306,22 @@ function jouer(){
  let h='<div class="msg">💬 '+S.msg+'</div><div class="card"><h2>📅 Trimestre '+S.trimestre+' / 12</h2>'+stats()+'<h3>Que décides-tu ?</h3>';
  choix.forEach((c,i)=>{h+='<button class="choice" onclick="choisir('+i+')">'+c.t+'<br><small>'+c.d+'</small></button>'});
  h+='</div>';document.getElementById("app").innerHTML=h;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function conseil(benefice){
+ if(S.argent<70000)return "💡 Conseil : ta trésorerie est faible. Évite les grosses dépenses, choisis ce qui rapporte vite, comme une petite promotion.";
+ if(S.clients<35)return "💡 Conseil : il te manque des clients. Publicité ou promotion pour remplir devant ton entreprise.";
+ if(S.rep<45)return "💡 Conseil : ta réputation baisse. Améliore la qualité ou forme ton équipe avant d’augmenter les prix.";
+ if(S.moral<45)return "💡 Conseil : ton équipe est fatiguée. Forme-la ou recrute, sinon les clients vont partir.";
+ if(S.dette>80000)return "💡 Conseil : ta dette est lourde. Ne reprends pas de crédit, fais rentrer l’argent d’abord.";
+ if(benefice>0)return "💡 Conseil : tu avances bien. Continue, vise le niveau supérieur en gardant clients et réputation hauts.";
+ return "💡 Conseil : trimestre difficile. Regarde ce qui a baissé et corrige-le au prochain choix, un seul problème à la fois.";
 }
 function choisir(i){
- let resultat=S.choix[i].f();
+ let choix=S.choix[i];
+ action={id:choix.id,fin:Date.now()+6500};
+ let avant=S.clients;
+ let resultat=choix.f();
  let sec=secteurs[S.secteur];
  let ventes=Math.round(S.clients*sec.vente*(S.prix/100)*(0.7+S.rep/100));
  let charges=45000+(S.equipe*30000)+Math.round(S.dette*0.08);
@@ -222,15 +332,8 @@ function choisir(i){
  S.clients+=Math.round((S.rep-50)/10)+rnd(-3,5);
  S.moral+=rnd(-4,3);
  S.trimestre++;clamp();majGens();
- if(benefice>0)pieces=90;
- document.getElementById("app").innerHTML='<div class="card"><h2>'+(benefice>=0?"🎉 Trimestre rentable !":"😟 Trimestre difficile")+'</h2><p>'+resultat+'</p><p>🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p>📉 Charges : <b>'+fmt(charges)+'</b></p><p>💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<button class="gold" onclick="jouer()">Continuer ▶️</button></div>';
- S.msg="Regarde devant l’entreprise : la foule suit tes chiffres.";
-}
-function fin(gagne){
- majGens();if(gagne)pieces=140;
- document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🏆 Bravo, grand Fondateur !":"💥 Entreprise en faillite")+'</h2><p>'+(gagne?"Tu as terminé les 12 trimestres. Ton entreprise tient debout !":"Ta trésorerie est tombée sous zéro. Recommence et protège ton argent.")+'</p>'+stats()+'<button class="gold" onclick="accueil()">🔄 Rejouer</button></div>';
-}
-accueil();
-</script>
-</body>
-</html>
+ let gagne=benefice>=0;
+ if(gagne){pieces=100;sonGagne()}else{sonPerd()}
+ let fleche=S.clients>avant?"📈 Clients en hausse":(S.clients<avant?"📉 Clients en baisse":"➡️ Clients stables");
+ document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🎉 Hourra ! Trimestre rentable !":"😟 Tu as perdu ce trimestre")+'</h2><p>'+resultat+'</p><p>'+fleche+' : '+avant+' → <b>'+S.clients+'</b></p><p>🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p>📉 Charges : <b>'+fmt(charges)+'</b></p><p>💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<div class="conseil">'+conseil(benefice)+'</div><button class="gold" onclick="jouer()">Étape suivante ▶️</button></div>';
+ S.msg="Regarde la scène en haut, puis fais ton prochain choix."
