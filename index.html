@@ -2,240 +2,131 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GSIA Fondateur - Crée ton entreprise</title>
-<meta name="description" content="Jeu de gestion GSIASTUDIO : crée ton entreprise au Togo en 12 trimestres, gère ta trésorerie en FCFA, ton équipe, ta réputation et ta concurrence.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSIA Fondateur V2</title>
 <style>
-:root{--bg:#06281a;--panel:#0b3d27;--ink:#fff8e6;--muted:#cfe3d4;--or:#f2c230;--vert:#1faa59;--bad:#ff7a6b;--line:#1c5c3a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
-#app{max-width:640px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:2rem;margin:.2rem 0 .6rem;color:var(--or)}
-h2{font-size:1.1rem;margin:0 0 6px;color:var(--or)}
-.meta,.info{color:var(--muted);font-size:.9rem}
-.question{font-size:1.25rem;font-weight:700;margin:1.5rem 0 .5rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.25rem 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-.stat span{display:block;color:var(--muted);font-size:.85rem}
-.stat strong{font-size:1.25rem}
-.alerte{color:var(--bad)!important}
-.jauge{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
-.jauge i{display:block;height:100%;background:var(--or)}
-.bloc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
-.ligne{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.force{color:var(--or);letter-spacing:2px}
-.choix{display:grid;gap:10px}
-.carte{display:grid;gap:4px;text-align:left;cursor:pointer;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;width:100%}
-.carte:hover{border-color:var(--or)}
-.carte[aria-pressed="true"]{border-color:var(--or);box-shadow:inset 3px 0 0 var(--or)}
-.carte span{color:var(--muted);font-size:.92rem}
-.principal{width:100%;margin-top:18px;padding:14px;font:700 1rem system-ui;background:var(--or);color:#06281a;border:0;border-radius:10px;cursor:pointer}
-.vert{background:var(--vert);color:#fff}
-.score{font-size:2.5rem;margin:.5rem 0 1rem;color:var(--or);font-weight:800}
-.mentor{font-style:italic;background:var(--panel);border-left:3px solid var(--or);padding:10px 14px;margin:14px 0;border-radius:0 8px 8px 0}
-.chip{display:inline-block;background:var(--panel);border-radius:999px;padding:3px 10px;margin:4px 6px 0 0;font-size:.9rem}
-.good{color:#7be495}.bad{color:var(--bad)}
-footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#062e1f;color:#fff}
+.wrap{max-width:520px;margin:auto;padding:14px}
+h1{text-align:center;color:#ffd700;margin:8px 0;font-size:30px}
+.sub{text-align:center;color:#c8f7dc;margin-bottom:12px}
+.scene{position:relative;height:210px;border-radius:18px;overflow:hidden;background:linear-gradient(#87ceeb 0 55%,#3a9d5c 55%);border:3px solid #ffd700;margin-bottom:12px}
+.sun{position:absolute;top:12px;right:18px;font-size:42px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.shop{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);text-align:center;font-size:76px;line-height:1}
+.sign{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);background:#7a1f1f;color:#ffd700;font-weight:bold;padding:4px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
+.road{position:absolute;left:0;right:0;bottom:0;height:42px;background:#444;border-top:4px dashed #fff}
+.walker{position:absolute;bottom:8px;font-size:34px;animation:walk linear infinite}
+@keyframes walk{from{left:-45px}to{left:105%}}
+.bob{display:inline-block;animation:bob .45s infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.coin{position:absolute;font-size:30px;animation:fly 1.4s forwards;z-index:5}
+@keyframes fly{to{transform:translateY(-130px) scale(1.5);opacity:0}}
+.card{background:#fff;color:#123;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px #0006}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#e9fff2;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:#08703c}
+.bar{height:14px;background:#ddd;border-radius:99px;overflow:hidden;margin:5px 0 12px}
+.fill{height:100%;background:linear-gradient(90deg,#16a34a,#ffd700);transition:width .8s}
+button{width:100%;border:0;border-radius:13px;padding:15px;margin:7px 0;background:#0a7a43;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}
+.gold{background:#d4a017;color:#231a00}
+.choice{background:#fff7d6;color:#333;border:2px solid #ffd700;text-align:left}
+small{color:#555}
+.msg{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;margin-bottom:12px}
+footer{text-align:center;color:#ffd700;padding:10px;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="wrap">
+<h1>🏆 GSIA FONDATEUR</h1>
+<div class="sub">Construis ton entreprise, trimestre après trimestre</div>
+<div class="scene" id="scene"></div>
 <div id="app"></div>
+<footer>GSIASTUDIO · Génie Savant d’IA</footer>
+</div>
 <script>
-const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
-const fmt=n=>Math.round(n).toLocaleString('fr-FR')+' FCFA';
-const SALAIRE=150000;
-const SECTEURS={
- boutique:{nom:"🛍️ Boutique / Commerce",desc:"Peu d'investissement, marge serrée. Il faut bâtir une clientèle fidèle.",panier:45000,fixes:400000,clients0:40,concurrents:["Boutique Voisine","Grand Marché Plus"]},
- digital:{nom:"📱 Services digitaux / IA",desc:"Gros potentiel, mais des charges élevées avant les premières ventes.",panier:90000,fixes:800000,clients0:25,concurrents:["DataFlow","Nimbus Pro"]},
- livraison:{nom:"🛵 Livraison locale",desc:"Demande forte et concurrence vive. Chaque client compte.",panier:60000,fixes:550000,clients0:35,concurrents:["RapidoLivre","GoBike Express"]},
- resto:{nom:"🍲 Maquis / Restaurant",desc:"Les gens mangent tous les jours, mais les charges de nourriture sont lourdes.",panier:35000,fixes:500000,clients0:50,concurrents:["Chez Tante Awa","Maquis du Coin"]}
+let S=null;
+const secteurs={
+ boutique:{nom:"Boutique",icon:"🏪",clients:35,vente:900},
+ maquis:{nom:"Maquis",icon:"🍗",clients:45,vente:700},
+ salon:{nom:"Salon de coiffure",icon:"💈",clients:25,vente:1500},
+ atelier:{nom:"Atelier",icon:"🛠️",clients:20,vente:2200},
+ ecole:{nom:"École privée",icon:"🏫",clients:60,vente:500}
 };
-let etat=null,difficulte='normal';
-const charges=s=>Math.round((SECTEURS[s.secteur].fixes+s.equipe*SALAIRE+s.roles.com*50000+s.roles.dev*80000)*(s.difficulte==='difficile'?1.2:1));
-const plusFort=s=>s.concurrents.reduce((a,b)=>b.force>a.force?b:a);
-const NOMS=["Léa Mensah","Karim Diallo","Awa Ndiaye","Yannick Kouassi","Sophie Traoré","Moussa Koné","Fatou Sow","Thierry Ebanda","Nadia Benali","Ibrahim Touré"];
-function embaucher(s,role){
- const traits={com:["Enthousiaste","Râleur·se"],dev:["Perfectionniste","Râleur·se"],compta:["Rigoureux·se","Râleur·se"]};
- const trait=traits[role][Math.floor(Math.random()*2)];
- const libres=NOMS.filter(n=>!s.personnes.some(p=>p.nom===n));
- const p={nom:libres[Math.floor(Math.random()*libres.length)]||"Nouvelle recrue",role,trait};
- s.personnes.push(p);return p;
+const decisions=[
+ {t:"📣 Faire de la publicité",d:"Coût 40 000 F. Tu peux gagner beaucoup de clients.",f:()=>{S.argent-=40000;S.clients+=rnd(8,22);S.rep+=4;return "La publicité a attiré du monde !"}},
+ {t:"⭐ Améliorer la qualité",d:"Coût 35 000 F. Ta réputation monte.",f:()=>{S.argent-=35000;S.rep+=10;S.clients+=rnd(3,10);return "Les clients parlent bien de toi."}},
+ {t:"👥 Recruter un employé",d:"Salaire plus élevé, mais service plus rapide.",f:()=>{S.equipe++;S.moral+=5;S.clients+=6;return "Une nouvelle recrue rejoint l’équipe."}},
+ {t:"💰 Augmenter les prix",d:"Plus de bénéfice, mais certains clients partent.",f:()=>{S.prix+=15;S.clients-=rnd(2,8);S.rep-=4;return "Les prix montent, certains clients râlent."}},
+ {t:"🎁 Faire une promotion",d:"Coût 20 000 F. La foule peut arriver.",f:()=>{S.argent-=20000;S.clients+=rnd(10,28);S.rep+=3;return "Promotion réussie, la scène se remplit !"}},
+ {t:"🎓 Former ton équipe",d:"Coût 25 000 F. Moral et qualité en hausse.",f:()=>{S.argent-=25000;S.moral+=12;S.rep+=6;return "Ton équipe travaille mieux."}},
+ {t:"🏦 Demander un crédit",d:"Tu reçois 150 000 F, à rembourser chaque trimestre.",f:()=>{S.argent+=150000;S.dette+=150000;return "La banque t’a fait confiance."}},
+ {t:"🧹 Rénover le local",d:"Coût 60 000 F. Image plus professionnelle.",f:()=>{S.argent-=60000;S.rep+=12;S.clients+=rnd(5,15);return "Ton local brille, les clients reviennent."}}
+];
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function fmt(n){return n.toLocaleString("fr-FR")+" F"}
+function clamp(){S.rep=Math.max(0,Math.min(100,S.rep));S.moral=Math.max(0,Math.min(100,S.moral));S.clients=Math.max(0,S.clients)}
+function scene(coins){
+ let sec=S?secteurs[S.secteur]:{icon:"🏪",nom:"Ton entreprise"};
+ let nb=S?Math.min(8,Math.max(1,Math.round(S.clients/12))):4;
+ let gens=["🚶🏿","🚶🏿‍♀️","🧑🏿","👩🏿","🧔🏿","👨🏿","👧🏿","🧕🏿"];
+ let h='<div class="sun">☀️</div><div class="sign">'+sec.nom+'</div><div class="shop">'+sec.icon+'</div><div class="road"></div>';
+ for(let i=0;i<nb;i++){h+='<div class="walker" style="animation-duration:'+(5+i)+'s;animation-delay:-'+i+'s"><span class="bob">'+gens[i]+'</span></div>'}
+ if(S){for(let i=0;i<Math.min(5,S.equipe);i++){h+='<div style="position:absolute;bottom:48px;left:'+(18+i*14)+'%;font-size:28px"><span class="bob">🧑🏿‍💼</span></div>'}}
+ if(coins){for(let i=0;i<8;i++){h+='<div class="coin" style="left:'+(20+i*8)+'%;bottom:55px;animation-delay:'+(i*0.12)+'s">🪙</div>'}}
+ document.getElementById("scene").innerHTML=h;
 }
-function retirerUn(s){
- if(s.equipe-(s.roles.com+s.roles.dev+s.roles.compta)>0){s.equipe--;return true;}
- for(const r of['com','dev','compta'])if(s.roles[r]>0){s.roles[r]--;s.equipe--;s.personnes.splice(s.personnes.findIndex(p=>p.role===r),1);return true;}
- return false;
+function accueil(){
+ S=null;scene(false);
+ let h='<div class="card"><h2>Choisis ton secteur</h2><p>Regarde la scène en haut : plus tu auras de clients, plus les personnages circuleront devant ton entreprise.</p>';
+ for(let id in secteurs){let x=secteurs[id];h+='<button onclick="demarrer(\''+id+'\')">'+x.icon+' '+x.nom+'</button>'}
+ h+='</div>';document.getElementById("app").innerHTML=h;
 }
-const DECISIONS=[
- {t:"📣 Lancer une campagne publicitaire",d:fmt(500000)+" pour attirer de nouveaux clients.",f:s=>{s.cash-=500000;const g=Math.round(20+s.rep/5);s.clients+=g;return "Campagne lancée : "+g+" nouveaux clients.";}},
- {t:"👥 Recruter un collaborateur",d:fmt(SALAIRE)+" de salaire par trimestre, plus de capacité d'accueil.",f:s=>{s.equipe++;return "Une nouvelle recrue rejoint l'équipe.";}},
- {t:"🤝 Recruter un commercial",d:fmt(SALAIRE+50000)+" par trimestre. Il attire des clients chaque trimestre.",f:s=>{s.equipe++;s.roles.com++;const p=embaucher(s,'com');return p.nom+", commercial ("+p.trait+"), rejoint l'équipe.";}},
- {t:"💻 Recruter un développeur",d:fmt(SALAIRE+80000)+" par trimestre. Il améliore le produit chaque trimestre.",f:s=>{s.equipe++;s.roles.dev++;const p=embaucher(s,'dev');return p.nom+", développeur ("+p.trait+"), rejoint l'équipe.";}},
- {t:"🧮 Recruter un comptable",d:fmt(SALAIRE)+" par trimestre. Il récupère des charges chaque trimestre.",f:s=>{s.equipe++;s.roles.compta++;const p=embaucher(s,'compta');return p.nom+", comptable ("+p.trait+"), prend ses fonctions.";}},
- {t:"⭐ Améliorer le produit",d:fmt(400000)+" pour une meilleure réputation.",f:s=>{s.cash-=400000;s.rep=clamp(s.rep+10);return "Le produit gagne en qualité (réputation +10).";}},
- {t:"🎓 Former l'équipe",d:fmt(200000)+" de formation pour remotiver tout le monde.",f:s=>{s.cash-=200000;s.moral=clamp(s.moral+20);return "Équipe formée, moral en hausse (+20).";}},
- {t:"🏷️ Baisser les prix",d:"Attirer plus de clients, au prix d'une image moins premium.",f:s=>{s.clients+=25;s.rep=clamp(s.rep-3);return "Les prix baissent : +25 clients, réputation -3.";}},
- {t:"💰 Lever des fonds",d:fmt(3000000)+" de financement, en échange d'une part de l'entreprise.",f:s=>{s.cash+=3000000;s.moral=clamp(s.moral-5);s.investisseur=true;return "Levée de fonds conclue : "+fmt(3000000)+" reçus. Les investisseurs attendent des résultats.";}},
- {t:"🚶 Prospection commerciale",d:fmt(150000)+" de démarchage direct.",f:s=>{s.cash-=150000;const g=10+s.equipe*4;s.clients+=g;return "Prospection : "+g+" nouveaux clients.";}},
- {t:"🌴 Pause collective",d:fmt(100000)+" pour respirer. Certains clients patientent.",f:s=>{s.cash-=100000;s.moral=clamp(s.moral+25);s.clients=Math.max(0,s.clients-5);return "Pause bien méritée (moral +25), mais 5 clients sont partis.";}},
- {t:"✂️ Réduire l'équipe",d:"Un poste en moins, "+fmt(100000)+" d'indemnités, moral en chute.",dispo:s=>s.equipe>0,f:s=>{retirerUn(s);s.cash-=100000;s.moral=clamp(s.moral-15);return "Un départ contraint : charges réduites, moral -15.";}},
- {t:"🏢 Partenariat grand compte",d:"Contrat prestigieux, accessible avec une bonne réputation.",dispo:s=>s.rep>=55,f:s=>{s.clients+=40;s.rep=clamp(s.rep+5);return "Partenariat signé : +40 clients, réputation +5.";}},
- {t:"🏦 Prêt bancaire",d:fmt(2000000)+" de Mme Duval, la banquière. Remboursement "+fmt(350000)+" par trimestre.",dispo:s=>s.rep>=40&&!s.pret,f:s=>{s.cash+=2000000;s.pret={reste:2000000,mens:350000};return "Mme Duval accorde le prêt : "+fmt(2000000)+" sur ton compte.";}},
- {t:s=>"⚔️ Contre-attaquer "+plusFort(s).nom,d:s=>fmt(300000)+" de promotion agressive : +10 clients, réputation +4.",dispo:s=>plusFort(s).force>0,f:s=>{const c=plusFort(s);c.force--;s.cash-=300000;s.rep=clamp(s.rep+4);s.clients+=10;return "Tu contre-attaques : "+c.nom+" tombe à la force "+c.force+"/4.";}}
-];
-const EVENEMENTS=[
- {t:"Un nouveau concurrent arrive",f:s=>{const p=Math.round(s.clients*0.15);s.clients-=p;return "Un nouveau venu te prend "+p+" clients.";}},
- {t:"Offre agressive d'un concurrent",f:s=>{const c=s.concurrents[Math.floor(Math.random()*s.concurrents.length)];c.force=Math.min(4,c.force+1);s.clients=Math.max(0,s.clients-5);return c.nom+" lance une offre agressive (force "+c.force+"/4) : -5 clients.";}},
- {t:"Bonne presse",f:s=>{s.rep=clamp(s.rep+10);return "Un média local parle de toi. Réputation +10.";}},
- {t:"Panne / bug critique",f:s=>{s.cash-=300000;s.rep=clamp(s.rep-10);return "Un gros souci bloque tes clients : "+fmt(300000)+" de compensations, réputation -10.";}},
- {t:"Subvention",f:s=>{s.cash+=800000;return "Une subvention t'est accordée : "+fmt(800000)+".";}},
- {t:"Litige avec un client",f:s=>{s.cash-=350000;return "Un client conteste sa facture. Tu transiges pour "+fmt(350000)+".";}},
- {t:"Foire / salon professionnel",f:s=>{s.cash-=200000;s.clients+=15;return "Ton stand attire 15 nouveaux clients ("+fmt(200000)+" de frais).";}},
- {t:"Hausse de l'énergie",f:s=>{s.cash-=200000;return "Les factures augmentent : -"+fmt(200000)+".";}},
- {t:"Talent disponible",f:s=>{if(s.moral>=50){s.equipe++;return "Un talent rejoint l'équipe, attiré par l'ambiance.";}return "Un talent se présente, mais l'ambiance est trop tendue.";}}
-];
-const DILEMMES=[
- {titre:"Un client réclame un remboursement injustifié",texte:"Le rembourser coûte cher, mais protège l'image. Refuser peut faire scandale.",options:[
-  {t:"Rembourser",d:fmt(150000)+" pour préserver la réputation.",f:s=>{s.cash-=150000;s.rep=clamp(s.rep+3);return "Tu rembourses : image améliorée (+3).";}},
-  {t:"Refuser",d:"Garder l'argent, au risque d'une mauvaise réputation.",f:s=>{s.rep=clamp(s.rep-6);return "Le client se plaint publiquement : réputation -6.";}}]},
- {titre:"Un collaborateur épuisé demande du repos",texte:"Accorder une pause ralentit la production, mais l'équipe s'en souviendra.",options:[
-  {t:"Accorder un congé",d:"Le moral remonte, quelques clients attendent.",f:s=>{s.moral=clamp(s.moral+15);s.clients=Math.max(0,s.clients-3);return "Congé accordé : moral +15.";}},
-  {t:"Refuser",d:"Garder le rythme, au risque d'un départ.",f:s=>{s.moral=clamp(s.moral-10);return "Refus signifié : moral -10.";}}]},
- {titre:"Un groupe propose un partenariat surprise",texte:"Une grande entreprise veut s'associer à toi. C'est tentant.",options:[
-  {t:"Refuser, continuer seul",d:"Garder ton indépendance.",f:s=>{s.rep=clamp(s.rep+2);return "Tu gardes ton indépendance : réputation +2.";}},
-  {t:"Accepter le partenariat",d:fmt(700000)+" d'avance et 20 clients de plus.",f:s=>{s.cash+=700000;s.clients+=20;return "Partenariat signé : "+fmt(700000)+" et 20 clients.";}}]}
-];
-const MENTORS=[
- "« Un client satisfait en parle à trois autres. Un client déçu en parle à dix. »",
- "« La trésorerie est le sang de l'entreprise : surveille-la chaque semaine. »",
- "« Recruter trop vite coûte plus cher que recruter trop tard. »",
- "« Le prix raconte une histoire. Choisis-la bien. »",
- "« Ton concurrent d'aujourd'hui sera ton partenaire de demain, ou ton pire ennemi. »",
- "« Une équipe qui se sent bien travaille mieux. Pense au moral. »"
-];
-function setDifficulte(d){difficulte=d;rendre();}
 function demarrer(id){
- const sec=SECTEURS[id],dur=difficulte==='difficile';
- etat={secteur:id,difficulte,trim:1,cash:dur?3000000:4000000,clients:sec.clients0,rep:50,equipe:2,moral:70,
- roles:{com:0,dev:0,compta:0},concurrents:sec.concurrents.map((nom,i)=>({nom,force:i===0?2:1})),
- jalons:[],personnes:[],rapport:null,fini:null,choix:[],dilemme:null,note:null};
- etat.choix=tirage();rendre();
+ let x=secteurs[id];
+ S={secteur:id,trimestre:1,argent:250000,clients:x.clients,rep:50,moral:60,equipe:1,prix:100,dette:0,msg:"Bienvenue, Fondateur ! Fais ton premier choix."};
+ jouer();
 }
-function tirage(){
- return DECISIONS.filter(d=>!d.dispo||d.dispo(etat)).sort(()=>Math.random()-0.5).slice(0,3)
- .map(d=>({...d,t:typeof d.t==='function'?d.t(etat):d.t,d:typeof d.d==='function'?d.d(etat):d.d}));
+function stats(){
+ return '<div class="grid">'
+ +'<div class="stat">💰 Trésorerie<b>'+fmt(S.argent)+'</b></div>'
+ +'<div class="stat">👥 Clients<b>'+S.clients+'</b></div>'
+ +'<div class="stat">🧑🏿‍💼 Équipe<b>'+S.equipe+'</b></div>'
+ +'<div class="stat">🏦 Dette<b>'+fmt(S.dette)+'</b></div></div>'
+ +'<p>⭐ Réputation : '+S.rep+'/100</p><div class="bar"><div class="fill" style="width:'+S.rep+'%"></div></div>'
+ +'<p>❤️ Moral de l’équipe : '+S.moral+'/100</p><div class="bar"><div class="fill" style="width:'+S.moral+'%"></div></div>';
 }
-function resoudre(k){const o=etat.dilemme.options[k];etat.dilemme=null;etat.note=o.f(etat);rendre();}
+function jouer(){
+ clamp();scene(false);
+ if(S.argent<0){fin(false);return}
+ if(S.trimestre>12){fin(true);return}
+ let choix=[...decisions].sort(()=>Math.random()-0.5).slice(0,3);
+ S.choix=choix;
+ let h='<div class="msg">💬 '+S.msg+'</div><div class="card"><h2>📅 Trimestre '+S.trimestre+' / 12</h2>'+stats()+'<h3>Que décides-tu ?</h3>';
+ choix.forEach((c,i)=>{h+='<button class="choice" onclick="choisir('+i+')">'+c.t+'<br><small>'+c.d+'</small></button>'});
+ h+='</div>';document.getElementById("app").innerHTML=h;
+}
 function choisir(i){
- const s=etat,sec=SECTEURS[s.secteur];
- const avant={cash:s.cash,clients:s.clients,rep:s.rep,equipe:s.equipe};
- const messages=[s.choix[i].f(s)];
- if(s.roles.com){const g=6*s.roles.com;s.clients+=g;messages.push("Tes commerciaux ramènent "+g+" clients.");}
- if(s.roles.dev){const g=2*s.roles.dev;s.rep=clamp(s.rep+g);messages.push("Tes développeurs améliorent le produit (réputation +"+g+").");}
- let economie=0;
- if(s.roles.compta){economie=80000*s.roles.compta;s.cash+=economie;messages.push("Ton comptable récupère "+fmt(economie)+" de charges.");}
- const ca=Math.round(s.clients*sec.panier*(0.6+s.rep/250));
- const ch=charges(s);s.cash+=ca-ch;
- if(s.clients>s.equipe*15+10){s.rep=clamp(s.rep-3);messages.push("Service saturé : clients mécontents (réputation -3). Il faut recruter.");}
- if(s.pret){s.cash-=s.pret.mens;s.pret.reste-=s.pret.mens;
-  if(s.pret.reste<=0){messages.push("Mme Duval te félicite : prêt entièrement remboursé.");s.pret=null;}
-  else messages.push("Mme Duval prélève "+fmt(s.pret.mens)+" (reste "+fmt(s.pret.reste)+").");}
- if(s.investisseur&&s.trim%3===0){
-  if(s.clients<60){s.rep=clamp(s.rep-2);messages.push("L'investisseur s'impatiente : trop peu de clients (réputation -2).");}
-  else messages.push("L'investisseur est satisfait de ta croissance.");}
- const force=s.concurrents.reduce((t,c)=>t+c.force,0);
- const perte=Math.round(s.clients*0.02*force*(s.rep>=60?0.5:1)*(s.difficulte==='difficile'?1.5:1));
- if(perte>0){s.clients=Math.max(0,s.clients-perte);messages.push("La concurrence te prend "+perte+" clients.");}
- s.concurrents.forEach(c=>{if(c.force<4&&Math.random()<(s.difficulte==='difficile'?0.35:0.25)){c.force++;messages.push(c.nom+" renforce son offre (force "+c.force+"/4).");}});
- s.clients=Math.max(0,Math.round(s.clients*(1+(s.rep-50)/1000)));
- s.moral=clamp(s.moral-2-s.personnes.filter(p=>p.trait.startsWith('Râleur')).length);
- if(s.moral<30&&s.equipe>0&&Math.random()<0.3){retirerUn(s);messages.push("Un collaborateur démissionne, épuisé.");}
- let evenement=null;
- if(Math.random()<(s.difficulte==='difficile'?0.8:0.6)){
-  const ev=EVENEMENTS[Math.floor(Math.random()*EVENEMENTS.length)];
-  evenement={t:ev.t,m:ev.f(s)};}
- const net=ca-ch+economie;
- const jalon=(id,txt)=>{if(!s.jalons.some(j=>j.id===id)){s.jalons.push({id,txt});messages.push("★ "+txt);}};
- if(s.clients>=100)jalon('cent',"Cap des 100 clients franchi !");
- if(s.rep>=80)jalon('rep',"Réputation d'excellence : 80/100 !");
- if(net>0)jalon('rentable',"Premier trimestre rentable.");
- if(s.equipe>=6)jalon('equipe',"Une équipe de six personnes.");
- s.rapport={ca,ch,net,messages,evenement,mentor:MENTORS[Math.floor(Math.random()*MENTORS.length)],
-  delta:{cash:s.cash-avant.cash,clients:s.clients-avant.clients,rep:s.rep-avant.rep,equipe:s.equipe-avant.equipe}};
- if(s.cash<0)s.fini='faillite';
- else if(s.trim>=12)s.fini='fin';
- s.trim++;
- if(!s.fini){
-  if(s.trim%4===0)s.dilemme=DILEMMES[Math.floor(Math.random()*DILEMMES.length)];
-  s.choix=tirage();
- }
- rendre();window.scrollTo(0,0);
+ let resultat=S.choix[i].f();
+ let sec=secteurs[S.secteur];
+ let ventes=Math.round(S.clients*sec.vente*(S.prix/100)*(0.7+S.rep/100));
+ let charges=45000+(S.equipe*30000)+Math.round(S.dette*0.08);
+ let benefice=ventes-charges;
+ S.argent+=benefice;
+ if(S.dette>0){let remb=Math.min(S.dette,15000);S.dette-=remb;S.argent-=remb}
+ if(Math.random()<0.35){let perte=rnd(10000,45000);S.argent-=perte;resultat+=" ⚠️ Imprévu : -"+fmt(perte)+"."}
+ S.clients+=Math.round((S.rep-50)/10)+rnd(-3,5);
+ S.moral+=rnd(-4,3);
+ S.trimestre++;clamp();scene(benefice>0);
+ document.getElementById("app").innerHTML='<div class="card"><h2>'+(benefice>=0?"🎉 Trimestre rentable !":"😟 Trimestre difficile")+'</h2><p>'+resultat+'</p><p>🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p>📉 Charges : <b>'+fmt(charges)+'</b></p><p>💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<button class="gold" onclick="jouer()">Continuer ▶️</button></div>';
+ S.msg="Observe la scène : tes clients circulent selon tes résultats.";
 }
-function chip(label,v,f){
- const cls=v>0?'good':v<0?'bad':'';
- return '<span class="chip '+cls+'">'+label+' '+(v>0?'+':v<0?'-':'±')+(f?f(Math.abs(v)):Math.abs(v))+'</span>';
+function fin(gagne){
+ scene(gagne);
+ document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🏆 Bravo, grand Fondateur !":"💥 Entreprise en faillite")+'</h2><p>'+(gagne?"Tu as terminé les 12 trimestres. Ton entreprise tient debout !":"Ta trésorerie est tombée sous zéro. Recommence et protège ton argent.")+'</p>'+stats()+'<button class="gold" onclick="accueil()">🔄 Rejouer</button></div>';
 }
-function statsHTML(s){
- return '<div class="stats">'
- +'<div class="stat"><span>💰 Trésorerie</span><strong class="'+(s.cash<500000?'alerte':'')+'">'+fmt(s.cash)+'</strong></div>'
- +'<div class="stat"><span>👥 Clients</span><strong>'+s.clients+'</strong></div>'
- +'<div class="stat"><span>⭐ Réputation</span><strong>'+s.rep+'/100</strong><div class="jauge"><i style="width:'+s.rep+'%"></i></div></div>'
- +'<div class="stat"><span>😊 Moral équipe ('+s.equipe+' pers.)</span><strong>'+s.moral+'/100</strong><div class="jauge"><i style="width:'+s.moral+'%"></i></div></div></div>';
-}
-function footer(){return '<footer>GSIASTUDIO · Génie Savant d\'IA<br>© 2026 BAH ARIZIKI Aboudoulaye. Tous droits réservés.<br>Avec Génie Savant d\'IA, on s\'en sort toujours gagnant !</footer>';}
-function rendre(){
- const app=document.getElementById('app');
- if(!etat){
-  app.innerHTML='<p class="meta">💚💛 GSIASTUDIO présente</p><h1>🏆 GSIA Fondateur</h1>'
-  +'<p>Crée ton entreprise au Togo et fais-la grandir en <strong>12 trimestres</strong>. Gère ta trésorerie en FCFA, ton équipe, ta réputation et ta concurrence. Attention aux imprévus et aux dilemmes !</p>'
-  +'<p class="question">Niveau de difficulté</p><div class="choix">'
-  +'<button class="carte" aria-pressed="'+(difficulte==='normal')+'" onclick="setDifficulte(\'normal\')"><strong>🟢 Normal</strong><span>'+fmt(4000000)+' de départ</span></button>'
-  +'<button class="carte" aria-pressed="'+(difficulte==='difficile')+'" onclick="setDifficulte(\'difficile\')"><strong>🔴 Difficile</strong><span>'+fmt(3000000)+' de départ, charges +20%</span></button></div>'
-  +'<p class="question">Choisis ton secteur</p><div class="choix">'
-  +Object.entries(SECTEURS).map(([id,sec])=>'<button class="carte" onclick="demarrer(\''+id+'\')"><strong>'+sec.nom+'</strong><span>'+sec.desc+'</span><span>Départ : '+sec.clients0+' clients · Charges fixes '+fmt(sec.fixes)+'/trimestre</span></button>').join('')
-  +'</div>'+footer();return;
- }
- const s=etat;
- if(s.fini){
-  const score=Math.max(0,Math.round(s.cash/10000)+s.clients*2+s.rep*3+s.equipe*20+(s.fini==='fin'?200:0));
-  const titre=s.fini==='faillite'?'💸 Faillite...':score>=900?'👑 Grand Fondateur !':score>=600?'🏆 Belle entreprise !':'🌱 Entreprise survivante';
-  const texte=encodeURIComponent("🏆 GSIA Fondateur : j'ai fait "+score+" points avec mon entreprise "+SECTEURS[s.secteur].nom+" ! Trésorerie "+fmt(s.cash)+", "+s.clients+" clients. À toi de jouer : "+location.href);
-  app.innerHTML='<h1>'+titre+'</h1><p>'+(s.fini==='faillite'?'Ta trésorerie est tombée sous zéro au trimestre '+(s.trim-1)+'. Les grands fondateurs recommencent.':'12 trimestres terminés ! Voici ton bilan.')+'</p>'
-  +'<div class="score">'+score+' points</div>'+statsHTML(s)
-  +(s.jalons.length?'<section class="bloc"><h2>★ Jalons atteints</h2>'+s.jalons.map(j=>'<div class="ligne"><span>★ '+j.txt+'</span></div>').join('')+'</section>':'')
-  +'<a href="https://wa.me/?text='+texte+'" target="_blank" style="text-decoration:none"><button class="principal vert">📲 Partager mon score sur WhatsApp</button></a>'
-  +'<button class="principal" onclick="etat=null;rendre()">🔄 Rejouer</button>'+footer();return;
- }
- let html='<p class="meta">Trimestre '+s.trim+' / 12 · '+SECTEURS[s.secteur].nom+' · '+(s.difficulte==='difficile'?'🔴 Difficile':'🟢 Normal')+'</p>'
- +'<h1>GSIA Fondateur</h1>'+statsHTML(s);
- if(s.note){html+='<div class="bloc">📌 '+s.note+'</div>';s.note=null;}
- if(s.rapport){
-  const r=s.rapport;
-  html+='<section class="bloc"><h2>📊 Bilan du trimestre '+(s.trim-1)+'</h2>'
-  +'<div class="ligne"><span>Chiffre d\'affaires</span><strong class="good">+'+fmt(r.ca)+'</strong></div>'
-  +'<div class="ligne"><span>Charges</span><strong class="bad">-'+fmt(r.ch)+'</strong></div>'
-  +'<div class="ligne"><span>Résultat</span><strong class="'+(r.net>=0?'good':'bad')+'">'+(r.net>=0?'+':'-')+fmt(Math.abs(r.net))+'</strong></div>'
-  +'<div>'+chip('💰',r.delta.cash,fmt)+chip('👥 Clients',r.delta.clients)+chip('⭐ Réputation',r.delta.rep)+chip('Équipe',r.delta.equipe)+'</div>'
-  +r.messages.map(m=>'<p>• '+m+'</p>').join('')
-  +(r.evenement?'<p>⚡ <strong>'+r.evenement.t+'</strong> : '+r.evenement.m+'</p>':'')
-  +'</section><div class="mentor">🧓 Mentor : '+r.mentor+'</div>';
- }
- html+='<section class="bloc"><h2>⚔️ Concurrence</h2>'
- +s.concurrents.map(c=>'<div class="ligne"><span>'+c.nom+'</span><span class="force">'+'●'.repeat(c.force)+'○'.repeat(4-c.force)+'</span></div>').join('')+'</section>';
- if(s.personnes.length){
-  html+='<section class="bloc"><h2>👥 Ton équipe spécialisée</h2>'
-  +s.personnes.map(p=>'<div class="ligne"><span>'+p.nom+'</span><span class="info">'+p.role+' · '+p.trait+'</span></div>').join('')+'</section>';
- }
- if(s.dilemme){
-  html+='<p class="question">🤔 Dilemme : '+s.dilemme.titre+'</p><p>'+s.dilemme.texte+'</p><div class="choix">'
-  +s.dilemme.options.map((o,k)=>'<button class="carte" onclick="resoudre('+k+')"><strong>'+o.t+'</strong><span>'+o.d+'</span></button>').join('')+'</div>';
- }else{
-  html+='<p class="question">Que décides-tu ce trimestre ?</p><div class="choix">'
-  +s.choix.map((d,i)=>'<button class="carte" onclick="choisir('+i+')"><strong>'+d.t+'</strong><span>'+d.d+'</span></button>').join('')+'</div>';
- }
- app.innerHTML=html+footer();
-}
-rendre();
+accueil();
 </script>
 </body>
 </html>
