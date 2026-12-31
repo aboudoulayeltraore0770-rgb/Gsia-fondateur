@@ -350,4 +350,118 @@ function sceneAction(t){
   persoFixe(190,202,0,t,"haut");persoFixe(310,202,3,t,"haut");
   ctx.fillStyle="#14532d";ctx.font="bold 16px Arial";ctx.fillText("Crédit accordé : 150 000 F",250,44);
  }else if(id=="renovation"){
-  c
+  ctx.font="44px Arial";ctx.fillText("💰",250,122);
+  persoFixe(190,202,0,t,"haut");persoFixe(310,202,3,t,"haut");
+  ctx.fillStyle="#14532d";ctx.font="bold 16px Arial";ctx.fillText("Crédit accordé : 150 000 F",250,44);
+ }else if(id=="renovation"){
+  ctx.strokeStyle="#92400e";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(148,206);ctx.lineTo(168,104);ctx.moveTo(192,206);ctx.lineTo(178,104);ctx.stroke();
+  persoFixe(172,148,2,t,"haut");
+  ctx.font="28px Arial";ctx.fillText("🎨",208,104);ctx.fillText("🪣",332,202);
+  persoFixe(348,202,1,t,"haut");
+ }
+}
+function boucle(t){
+ ctx.fillStyle="#87ceeb";ctx.fillRect(0,0,500,150);
+ ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(452,32,19,0,7);ctx.fill();
+ ctx.fillStyle="#fff";[[66,30],[356,24]].forEach(n=>{ctx.beginPath();ctx.arc(n[0],n[1],13,0,7);ctx.arc(n[0]+15,n[1]+3,10,0,7);ctx.fill()});
+ ctx.fillStyle="#fca5a5";ctx.fillRect(4,66,66,84);
+ ctx.fillStyle="#93c5fd";ctx.fillRect(430,60,66,90);
+ ctx.fillStyle="#fff";
+ for(let i=0;i<2;i++)for(let j=0;j<3;j++){ctx.fillRect(14+i*28,76+j*24,15,15);ctx.fillRect(440+i*28,70+j*24,15,15)}
+ [92,408].forEach(x=>{
+  ctx.fillStyle="#7c4a21";ctx.fillRect(x-4,116,8,34);
+  ctx.fillStyle="#15803d";ctx.beginPath();ctx.arc(x,100,23,0,7);ctx.arc(x-17,114,15,0,7);ctx.arc(x+17,114,15,0,7);ctx.fill();
+ });
+ batiment(t);
+ ctx.fillStyle="#d6d3d1";ctx.fillRect(0,150,500,62);
+ ctx.strokeStyle="#a8a29e";ctx.lineWidth=1;
+ for(let x=0;x<500;x+=42){ctx.beginPath();ctx.moveTo(x,150);ctx.lineTo(x,212);ctx.stroke()}
+ ctx.fillStyle="#3f3f46";ctx.fillRect(0,212,500,88);
+ ctx.fillStyle="#facc15";
+ for(let x=((t/18)%56)-56;x<500;x+=56)ctx.fillRect(x,250,34,5);
+ vehicules.forEach(v=>{v.x+=v.v;if(v.v>0&&v.x>590)v.x=-90;if(v.v<0&&v.x<-90)v.x=590;vehicule(v,t)});
+ gens.sort((a,b)=>a.y-b.y);
+ gens.forEach(p=>{
+  let dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);
+  if(d<4){if(Math.random()<0.008)nouveauBut(p)}
+  else{p.x+=dx/d*0.9;p.y+=dy/d*0.9;p.sens=dx<0?-1:1}
+  pers(p.x,p.y,p,t+p.ph*100);
+ });
+ sceneAction(t);
+ if(pieces>0){ctx.font="24px Arial";for(let i=0;i<6;i++)ctx.fillText("🪙",180+i*28,168-((t/12+i*18)%76));pieces--}
+ requestAnimationFrame(boucle);
+}
+majGens();requestAnimationFrame(boucle);
+/* ===== JEU ===== */
+function accueil(){
+ S=null;action=null;majGens();
+ let h='<div class="card"><h2>Choisis ton secteur</h2><p>Regarde le quartier : les gens, le taxi, le zémidjan avec son passager. Choisis ton secteur et fais grandir ton entreprise.</p>';
+ for(let id in secteurs){let x=secteurs[id];h+='<button onclick="demarrer(\''+id+'\')">'+x.icon+' '+x.nom+'</button>'}
+ h+='</div>';document.getElementById("app").innerHTML=h;
+}
+function demarrer(id){
+ let x=secteurs[id];
+ S={secteur:id,trimestre:1,argent:250000,clients:x.clients,rep:50,moral:60,equipe:1,prix:100,dette:0,msg:"Bienvenue, Fondateur ! Fais ton premier choix."};
+ son([523,659,784],.14);jouer();
+}
+function stats(){
+ return '<div class="niveau">'+niveau().t+'</div><div class="grid">'
+ +'<div class="stat">💰 Trésorerie<b>'+fmt(S.argent)+'</b></div>'
+ +'<div class="stat">👥 Clients<b>'+S.clients+'</b></div>'
+ +'<div class="stat">🧑🏿‍💼 Équipe<b>'+S.equipe+'</b></div>'
+ +'<div class="stat">🏦 Dette<b>'+fmt(S.dette)+'</b></div></div>'
+ +'<p>⭐ Réputation : '+S.rep+'/100</p><div class="bar"><div class="fill" style="width:'+S.rep+'%"></div></div>'
+ +'<p>❤️ Moral de l’équipe : '+S.moral+'/100</p><div class="bar"><div class="fill" style="width:'+S.moral+'%"></div></div>';
+}
+function jouer(){
+ clamp();majGens();
+ if(S.argent<0){fin(false);return}
+ if(S.trimestre>12){fin(true);return}
+ let choix=[...decisions].sort(()=>Math.random()-0.5).slice(0,3);
+ S.choix=choix;
+ let h='<div class="msg">💬 '+S.msg+'</div><div class="card"><h2>📅 Trimestre '+S.trimestre+' / 12</h2>'+stats()+'<h3>Que décides-tu ?</h3>';
+ choix.forEach((c,i)=>{h+='<button class="choice" onclick="choisir('+i+')">'+c.t+'<br><small>'+c.d+'</small></button>'});
+ h+='</div>';document.getElementById("app").innerHTML=h;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function conseil(benefice){
+ if(S.argent<70000)return "💡 Conseil : ta trésorerie est faible. Évite les grosses dépenses, choisis ce qui rapporte vite.";
+ if(S.clients<35)return "💡 Conseil : il te manque des clients. Publicité ou promotion pour remplir devant ton entreprise.";
+ if(S.rep<45)return "💡 Conseil : ta réputation baisse. Améliore la qualité ou forme ton équipe.";
+ if(S.moral<45)return "💡 Conseil : ton équipe est fatiguée. Forme-la ou recrute.";
+ if(S.dette>80000)return "💡 Conseil : ta dette est lourde. Ne reprends pas de crédit.";
+ if(benefice>0)return "💡 Conseil : tu avances bien. Continue vers le niveau supérieur.";
+ return "💡 Conseil : trimestre difficile. Corrige ce qui a baissé, un problème à la fois.";
+}
+function choisir(i){
+ let choix=S.choix[i];
+ action={id:choix.id,fin:Date.now()+6500};
+ let avant=S.clients;
+ let resultat=choix.f();
+ let sec=secteurs[S.secteur];
+ let ventes=Math.round(S.clients*sec.vente*(S.prix/100)*(0.7+S.rep/100));
+ let charges=45000+(S.equipe*30000)+Math.round(S.dette*0.08);
+ let benefice=ventes-charges;
+ S.argent+=benefice;
+ if(S.dette>0){let remb=Math.min(S.dette,15000);S.dette-=remb;S.argent-=remb}
+ if(Math.random()<0.35){let perte=rnd(10000,45000);S.argent-=perte;resultat+=" ⚠️ Imprévu : -"+fmt(perte)+"."}
+ S.clients+=Math.round((S.rep-50)/10)+rnd(-3,5);
+ S.moral+=rnd(-4,3);
+ S.trimestre++;clamp();majGens();
+ let gagne=benefice>=0;
+ if(gagne){pieces=100;sonGagne()}else{sonPerd()}
+ let fleche=S.clients>avant?"📈 Clients en hausse":(S.clients<avant?"📉 Clients en baisse":"➡️ Clients stables");
+ document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🎉 Hourra ! Trimestre rentable !":"😟 Tu as perdu ce trimestre")+'</h2><p>'+resultat+'</p><p>'+fleche+' : '+avant+' → <b>'+S.clients+'</b></p><p>🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p>📉 Charges : <b>'+fmt(charges)+'</b></p><p>💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<div class="conseil">'+conseil(benefice)+'</div><button class="gold" onclick="jouer()">Étape suivante ▶️</button></div>';
+ S.msg="Regarde la scène en haut, puis fais ton prochain choix.";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function fin(gagne){
+ majGens();
+ if(gagne){pieces=160;sonGagne()}else{sonPerd()}
+ document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🏆 Hourra, grand Fondateur !":"💥 Entreprise en faillite")+'</h2><p>'+(gagne?"Tu as terminé les 12 trimestres. Ton entreprise tient debout !":"Ta trésorerie est tombée sous zéro. Recommence et protège ton argent.")+'</p>'+stats()+'<div class="conseil">'+conseil(gagne?1:-1)+'</div><button class="gold" onclick="accueil()">🔄 Rejouer</button></div>';
+}
+accueil();
+</script>
+</body>
+</html>
