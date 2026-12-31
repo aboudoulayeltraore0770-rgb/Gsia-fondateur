@@ -3,38 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GSIA Fondateur V2</title>
+<title>GSIA Fondateur V3</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#062e1f;color:#fff}
 .wrap{max-width:520px;margin:auto;padding:14px}
 h1{text-align:center;color:#ffd700;margin:8px 0;font-size:30px}
 .sub{text-align:center;color:#c8f7dc;margin-bottom:12px}
-.scene{position:relative;height:210px;border-radius:18px;overflow:hidden;background:linear-gradient(#87ceeb 0 55%,#3a9d5c 55%);border:3px solid #ffd700;margin-bottom:12px}
-.sun{position:absolute;top:12px;right:18px;font-size:42px;animation:pulse 2s infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-.shop{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);text-align:center;font-size:76px;line-height:1}
-.sign{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);background:#7a1f1f;color:#ffd700;font-weight:bold;padding:4px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
-.road{position:absolute;left:0;right:0;bottom:0;height:42px;background:#444;border-top:4px dashed #fff}
-.walker{position:absolute;bottom:8px;font-size:34px;animation:walk linear infinite}
-@keyframes walk{from{left:-45px}to{left:105%}}
-.bob{display:inline-block;animation:bob .45s infinite alternate}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-.coin{position:absolute;font-size:30px;animation:fly 1.4s forwards;z-index:5}
-@keyframes fly{to{transform:translateY(-130px) scale(1.5);opacity:0}}
-.card{background:#fff;color:#123;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px #0006}
+.scene{position:relative;height:250px;border-radius:18px;overflow:hidden;background:linear-gradient(#87ceeb 0 48%,#3a9d5c 48% 82%,#555 82%);border:3px solid #ffd700;margin-bottom:12px}
+.sun{position:absolute;top:10px;right:16px;font-size:40px}
+.sign{position:absolute;left:50%;top:34px;transform:translateX(-50%);background:#7a1f1f;color:#ffd700;font-weight:bold;padding:5px 14px;border-radius:8px;z-index:3;white-space:nowrap}
+.shop{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:64px;line-height:1;z-index:2}
+.roadline{position:absolute;left:0;right:0;bottom:22px;border-top:4px dashed #fff;opacity:.8}
+.pers{position:absolute;width:34px;height:58px;z-index:4;transition:none}
+.pers svg{width:100%;height:100%;overflow:visible}
+.legL{transform-origin:17px 38px;animation:pas .35s infinite alternate}
+.legR{transform-origin:17px 38px;animation:pas .35s infinite alternate-reverse}
+.armL{transform-origin:17px 24px;animation:pas .35s infinite alternate-reverse}
+.armR{transform-origin:17px 24px;animation:pas .35s infinite alternate}
+@keyframes pas{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.arrive{animation:venir 2.2s ease-out both}
+@keyframes venir{from{transform:translate(var(--dx),var(--dy)) scale(.7);opacity:0}to{transform:translate(0,0) scale(1);opacity:1}}
+.coin{position:absolute;font-size:28px;animation:fly 1.4s forwards;z-index:6}
+@keyframes fly{to{transform:translateY(-120px) scale(1.5);opacity:0}}
+.card{background:#fff;color:#123;border-radius:16px;padding:16px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#e9fff2;border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:20px;color:#08703c}
 .bar{height:14px;background:#ddd;border-radius:99px;overflow:hidden;margin:5px 0 12px}
-.fill{height:100%;background:linear-gradient(90deg,#16a34a,#ffd700);transition:width .8s}
-button{width:100%;border:0;border-radius:13px;padding:15px;margin:7px 0;background:#0a7a43;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.98)}
+.fill{height:100%;background:linear-gradient(90deg,#16a34a,#ffd700)}
+button{width:100%;border:0;border-radius:13px;padding:15px;margin:7px 0;background:#0a7a43;color:#fff;font-size:17px;font-weight:bold}
 .gold{background:#d4a017;color:#231a00}
 .choice{background:#fff7d6;color:#333;border:2px solid #ffd700;text-align:left}
-small{color:#555}
 .msg{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;margin-bottom:12px}
 footer{text-align:center;color:#ffd700;padding:10px;font-weight:bold}
+small{color:#555}
 </style>
 </head>
 <body>
@@ -59,7 +62,7 @@ const decisions=[
  {t:"⭐ Améliorer la qualité",d:"Coût 35 000 F. Ta réputation monte.",f:()=>{S.argent-=35000;S.rep+=10;S.clients+=rnd(3,10);return "Les clients parlent bien de toi."}},
  {t:"👥 Recruter un employé",d:"Salaire plus élevé, mais service plus rapide.",f:()=>{S.equipe++;S.moral+=5;S.clients+=6;return "Une nouvelle recrue rejoint l’équipe."}},
  {t:"💰 Augmenter les prix",d:"Plus de bénéfice, mais certains clients partent.",f:()=>{S.prix+=15;S.clients-=rnd(2,8);S.rep-=4;return "Les prix montent, certains clients râlent."}},
- {t:"🎁 Faire une promotion",d:"Coût 20 000 F. La foule peut arriver.",f:()=>{S.argent-=20000;S.clients+=rnd(10,28);S.rep+=3;return "Promotion réussie, la scène se remplit !"}},
+ {t:"🎁 Faire une promotion",d:"Coût 20 000 F. La foule peut arriver.",f:()=>{S.argent-=20000;S.clients+=rnd(10,28);S.rep+=3;return "Promotion réussie, regarde les gens arriver !"}},
  {t:"🎓 Former ton équipe",d:"Coût 25 000 F. Moral et qualité en hausse.",f:()=>{S.argent-=25000;S.moral+=12;S.rep+=6;return "Ton équipe travaille mieux."}},
  {t:"🏦 Demander un crédit",d:"Tu reçois 150 000 F, à rembourser chaque trimestre.",f:()=>{S.argent+=150000;S.dette+=150000;return "La banque t’a fait confiance."}},
  {t:"🧹 Rénover le local",d:"Coût 60 000 F. Image plus professionnelle.",f:()=>{S.argent-=60000;S.rep+=12;S.clients+=rnd(5,15);return "Ton local brille, les clients reviennent."}}
@@ -67,19 +70,36 @@ const decisions=[
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function fmt(n){return n.toLocaleString("fr-FR")+" F"}
 function clamp(){S.rep=Math.max(0,Math.min(100,S.rep));S.moral=Math.max(0,Math.min(100,S.moral));S.clients=Math.max(0,S.clients)}
+const habits=["#e11d48","#2563eb","#f59e0b","#16a34a","#9333ea","#0891b2","#ea580c","#db2777","#65a30d","#0f766e"];
+function personne(couleur){
+ return '<svg viewBox="0 0 34 58">'
+ +'<line class="legL" x1="17" y1="38" x2="11" y2="55" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>'
+ +'<line class="legR" x1="17" y1="38" x2="23" y2="55" stroke="#374151" stroke-width="5" stroke-linecap="round"/>'
+ +'<line class="armL" x1="17" y1="24" x2="7" y2="37" stroke="#5b3a1e" stroke-width="4" stroke-linecap="round"/>'
+ +'<line class="armR" x1="17" y1="24" x2="27" y2="37" stroke="#5b3a1e" stroke-width="4" stroke-linecap="round"/>'
+ +'<rect x="10" y="20" width="14" height="20" rx="5" fill="'+couleur+'"/>'
+ +'<circle cx="17" cy="12" r="8" fill="#6b4226"/>'
+ +'<path d="M9 11a8 8 0 0 1 16 0z" fill="#111"/></svg>';
+}
 function scene(coins){
  let sec=S?secteurs[S.secteur]:{icon:"🏪",nom:"Ton entreprise"};
- let nb=S?Math.min(8,Math.max(1,Math.round(S.clients/12))):4;
- let gens=["🚶🏿","🚶🏿‍♀️","🧑🏿","👩🏿","🧔🏿","👨🏿","👧🏿","🧕🏿"];
- let h='<div class="sun">☀️</div><div class="sign">'+sec.nom+'</div><div class="shop">'+sec.icon+'</div><div class="road"></div>';
- for(let i=0;i<nb;i++){h+='<div class="walker" style="animation-duration:'+(5+i)+'s;animation-delay:-'+i+'s"><span class="bob">'+gens[i]+'</span></div>'}
- if(S){for(let i=0;i<Math.min(5,S.equipe);i++){h+='<div style="position:absolute;bottom:48px;left:'+(18+i*14)+'%;font-size:28px"><span class="bob">🧑🏿‍💼</span></div>'}}
- if(coins){for(let i=0;i<8;i++){h+='<div class="coin" style="left:'+(20+i*8)+'%;bottom:55px;animation-delay:'+(i*0.12)+'s">🪙</div>'}}
+ let nb=S?Math.max(0,Math.min(18,Math.round(S.clients/6))):5;
+ let h='<div class="sun">☀️</div><div class="sign">'+sec.nom+'</div><div class="shop">'+sec.icon+'</div><div class="roadline"></div>';
+ for(let i=0;i<nb;i++){
+  let col=i%9, rang=Math.floor(i/9);
+  let left=4+col*10.5+(rang?3:0);
+  let bottom=rang?52:8;
+  let cote=i%3;
+  let dx=cote==0?"-260px":(cote==1?"260px":"0px");
+  let dy=cote==2?"-90px":"0px";
+  h+='<div class="pers arrive" style="left:'+left+'%;bottom:'+bottom+'px;--dx:'+dx+';--dy:'+dy+';animation-delay:'+(i*0.18)+'s;z-index:'+(5-rang)+'">'+personne(habits[i%habits.length])+'</div>';
+ }
+ if(coins){for(let i=0;i<8;i++){h+='<div class="coin" style="left:'+(20+i*8)+'%;bottom:70px;animation-delay:'+(i*0.12)+'s">🪙</div>'}}
  document.getElementById("scene").innerHTML=h;
 }
 function accueil(){
  S=null;scene(false);
- let h='<div class="card"><h2>Choisis ton secteur</h2><p>Regarde la scène en haut : plus tu auras de clients, plus les personnages circuleront devant ton entreprise.</p>';
+ let h='<div class="card"><h2>Choisis ton secteur</h2><p>Regarde en haut : les gens arrivent en marchant de tous les côtés. Plus tes clients montent, plus ils remplissent devant ton entreprise.</p>';
  for(let id in secteurs){let x=secteurs[id];h+='<button onclick="demarrer(\''+id+'\')">'+x.icon+' '+x.nom+'</button>'}
  h+='</div>';document.getElementById("app").innerHTML=h;
 }
@@ -120,7 +140,7 @@ function choisir(i){
  S.moral+=rnd(-4,3);
  S.trimestre++;clamp();scene(benefice>0);
  document.getElementById("app").innerHTML='<div class="card"><h2>'+(benefice>=0?"🎉 Trimestre rentable !":"😟 Trimestre difficile")+'</h2><p>'+resultat+'</p><p>🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p>📉 Charges : <b>'+fmt(charges)+'</b></p><p>💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<button class="gold" onclick="jouer()">Continuer ▶️</button></div>';
- S.msg="Observe la scène : tes clients circulent selon tes résultats.";
+ S.msg="Regarde devant l’entreprise : la foule suit tes chiffres.";
 }
 function fin(gagne){
  scene(gagne);
