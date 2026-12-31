@@ -336,4 +336,15 @@ function choisir(i){
  if(gagne){pieces=100;sonGagne()}else{sonPerd()}
  let fleche=S.clients>avant?"📈 Clients en hausse":(S.clients<avant?"📉 Clients en baisse":"➡️ Clients stables");
  document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🎉 Hourra ! Trimestre rentable !":"😟 Tu as perdu ce trimestre")+'</h2><p>'+resultat+'</p><p>'+fleche+' : '+avant+' → <b>'+S.clients+'</b></p><p>🧾 Ventes : <b>'+fmt(ventes)+'</b></p><p>📉 Charges : <b>'+fmt(charges)+'</b></p><p>💰 Résultat : <b>'+fmt(benefice)+'</b></p>'+stats()+'<div class="conseil">'+conseil(benefice)+'</div><button class="gold" onclick="jouer()">Étape suivante ▶️</button></div>';
- S.msg="Regarde la scène en haut, puis fais ton prochain choix."
+ S.msg="Regarde la scène en haut, puis fais ton prochain choix.";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function fin(gagne){
+ majGens();
+ if(gagne){pieces=160;sonGagne()}else{sonPerd()}
+ document.getElementById("app").innerHTML='<div class="card"><h2>'+(gagne?"🏆 Hourra, grand Fondateur !":"💥 Entreprise en faillite")+'</h2><p>'+(gagne?"Tu as terminé les 12 trimestres. Ton entreprise tient debout, regarde son niveau !":"Ta trésorerie est tombée sous zéro. Le bâtiment se fissure. Recommence et protège ton argent.")+'</p>'+stats()+'<div class="conseil">'+conseil(gagne?1:-1)+'</div><button class="gold" onclick="accueil()">🔄 Rejouer</button></div>';
+}
+accueil();
+</script>
+</body>
+</html>
